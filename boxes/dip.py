@@ -1,4 +1,4 @@
-"""Point dipoles, own code: stealthy and random patterns, static Ewald tensor, long-wave opacity F, free-space cluster solver.  python dip.py  runs the self-tests."""
+"""Point dipoles: stealthy and random patterns, static Ewald tensor, long-wave opacity F, free-space cluster solver.  python dip.py  runs the self-tests."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS","2");os.environ.setdefault("MKL_NUM_THREADS","2")
 import numpy as np,torch,math,time

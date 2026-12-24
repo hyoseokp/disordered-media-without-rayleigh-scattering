@@ -6,7 +6,7 @@ from floor import *
 PHI,W,M,K2=.1,.12,9,2.3509;D=(6*.2/PI)**(1/3)*1.0001;RT=(1.25,1.5,2.,3.,4.,6.,8.,12.)
 Kc=lambda c:(36*PI**2*c)**(1/3)                                             # window edge for chi = constrained fraction of the degrees of freedom
 def wait(f,limit=900):
-    """waits for a pattern made by another process; gives up at once if its maker failed, and after 15 min in any case, so that no GPU stands idle for long"""
+    """waits for a pattern made by another process; gives up at once if its maker failed, and after 15 min in any case"""
     t=time.time()
     while not os.path.exists(f):
         if os.path.exists(f.replace('pat_','fail_')) or time.time()-t>limit:raise SystemExit(f'no file {f}')

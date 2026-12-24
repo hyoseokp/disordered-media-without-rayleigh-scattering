@@ -4,7 +4,7 @@
 
 Particle shapes, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea (manuscript, December 2026, not yet published).
 
-Small particles scatter light as the fourth power of the frequency (Rayleigh scattering). Identical spheres do so even at stealthy hyperuniform positions, because every sphere has different neighbors and the local field varies from sphere to sphere. This scattering vanishes if the particles are shaped such that a static field is uniform inside each of them and the same in all of them, even if their positions are random. What remains grows roughly as the eighth power of the frequency. This repository holds such media in two and three dimensions, the programs that make them, and the calculations of the light in them.
+In a disordered medium of small identical spheres the scattered power rises as the fourth power of the frequency at long wavelengths (Rayleigh scattering). Placing the spheres at stealthy hyperuniform positions does not remove this term, because each of them has other neighbors and therefore another local field. The particles in this repository have shapes for which a static field is uniform inside each particle and the same in all of them. With equal heights of the paraboloids described below, or with heights adjusted to make the filled volume stealthy, the fourth-power term vanishes, also at random positions. The scattering that is left grows roughly as the eighth power of the frequency in three dimensions and as the seventh in two. This repository holds such media in two and three dimensions, the programs that make them, and the calculations of the light in them.
 
 All results are numerical. No sample has been made. In three dimensions absorption is neglected.
 
@@ -26,12 +26,12 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 
 | files in [`media/`](media) | what |
 |---|---|
-| `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), edge of the cube N<sup>1/3</sup> |
-| `boxes/*_n*_M*.npz` | shaped particles in these cubes, volume fraction 0.2 |
+| `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), in units of *a*, edge of the cube N<sup>1/3</sup> |
+| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S13), volume fraction 0.2 |
 | `slabs/pat_einc_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2 |
 | `slabs/pat_*.npz` (others) | positions of 204,800 identical spheres with a smooth edge, volume fraction 0.1 |
 | `rods/*.npz` | contours of shaped rods, area fraction 0.35 |
-| `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search, volume fraction 0.1, names KIND_N_window_seed |
+| `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search in periodic cubes, in units of the edge of the cube, volume fraction 0.1, names KIND_N_window_seed |
 | `spheres_smooth/*.npz`, `polarization/*.npz` | positions in periodic cubes, in units of the edge of the cube |
 
 In the names `rsa` or `R` stands for random positions (random sequential addition), `shu`, `sh` or `S` for stealthy ones, `einc` and `tuned` for shaped particles, `ball` and `spheres` for identical spheres, `rule` for positions at which the density and the dipole fields of the neighbors have no Fourier component in the window, and `all` and `relax` for positions solved for a permittivity of 12.
@@ -47,7 +47,7 @@ cd boxes
 python shape.py ../media/boxes/512_shu35_0_n192_M14.npz 96 map.npz      # 12 cells per spacing, some seconds
 ```
 
-`map.npz` holds the share of every grid cell that is filled (`s`, periodic) and the edge of the cube (`L`). The heights in the files are adjusted so that the volume of the particles, too, is stealthy for |**Q**| < &pi;/*a* (3.1/*a* in the slab). They belong to the grid in the name of the file (`n` cells per edge). On another grid the volume is stealthy only approximately. For equal fields alone equal heights are enough. The files also contain the volume `V` of each particle, its half axes `axes` (ellipsoid with the same second moments) and the distance `centre` of its centroid from its point.
+`map.npz` holds the share of every grid cell that is filled (`s`, periodic) and the edge of the cube (`L`). The heights in the files are adjusted so that the volume of the particles, too, is stealthy for |**Q**| < &pi;/*a* (3.1/*a* in the slab, 3.31/*a* in the box of 216 particles). They belong to the grid in the name of the file (`n` cells per edge). On another grid the volume is stealthy only approximately. The fields inside are equal for any heights. The heights change only the volumes: with equal heights the fluctuations of the filled volume are small at long wavelengths, with adjusted heights they vanish in the window. The files also contain the volume `V` of each particle, its half axes `axes` (ellipsoid with the same second moments) and the distance `centre` of its centroid from its point.
 
 **Rods.** Rod *i* has its centroid at the complex number `x[i]` (depth + i &times; width) and the radii `r[i]` at 96 equally spaced angles from 0 to 2&pi;:
 
@@ -75,7 +75,7 @@ This is enough for the figures and tables. The programs for the media and waves 
 ## Quick checks
 
 ```bash
-python figures/fig2.py                    # any of fig1 to fig5 and figS1, from the stored records
+python figures/fig2.py                    # any of fig1 to fig5 and figS1, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
 python tables.py                          # numbers of Tables S2 to S14
 cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from their positions: static F and a wave, half a minute
 ```
@@ -124,12 +124,12 @@ For questions, please open an issue.
   author = {Park, Hyoseok},
   title  = {Disordered media without {Rayleigh} scattering: particle shapes, code and data},
   year   = {2026},
-  url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
   doi    = {10.5281/zenodo.25613492},
+  url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
   note   = {Version 1.0.0}
 }
 ```
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE), the particle shapes and the data are under [CC BY 4.0](LICENSE-DATA.md). The pictures in `docs/images/` are parts of Figs. 1, 3 and 4 of the article and are covered by neither license.
+The code is under the [MIT License](LICENSE), the particle shapes and the data are under [CC BY 4.0](LICENSE-DATA.md). Neither license covers the figures of the article: the pictures in `docs/images/` (parts of Figs. 1, 3 and 4), `box_spheres.png` and `box_shaped.png` in `data/figures/` (parts of Fig. 1), and the figures that the scripts write.

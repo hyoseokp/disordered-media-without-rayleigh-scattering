@@ -120,12 +120,12 @@ class Sphere(Window):
         A = torch.empty((s.nb*s.N, s.nb*s.N), dtype=F64, device=s.dev)
         for l in range(1, s.lm+1):
             for m in range(2*l+1): i = (s.off[l]+m)*s.N; A[i:i+s.N] = s.block(H, l, m); A[i:i+s.N, i:i+s.N].diagonal().add_(1/s.be[l])
-        K, bad = torch.linalg.cholesky_ex(A); return None if int(bad) else K                                    # fails when spheres overlap
+        s.sg = 1. if s.r > 1 else -1.; s.keep = A if getattr(s, 'debug', 0) else None; K, bad = torch.linalg.cholesky_ex(s.sg*A); return None if int(bad) else K                                    # fails when spheres overlap
     def res(s, x):
         H = s.g.tab(x, range(2, 2*s.lm+1)); K = s.fact(H); N = s.N
         if K is None: return torch.full((s.n_c*s.M,), float('inf'), dtype=F64, device=s.dev), None
         b = torch.zeros((s.nb*N, 3), dtype=F64, device=s.dev)
-        for a in range(3): b[a*N:(a+1)*N, a] = -1.
+        for a in range(3): b[a*N:(a+1)*N, a] = -1.*s.sg
         g = torch.cholesky_solve(b, K).view(s.nb, N, 3); p = s.ph(x); s.eps = (torch.eye(3, dtype=F64, device=s.dev)-g[:3].sum(1)/N).cpu().numpy(); e = torch.einsum('mnb,nq->mbq', g.to(p.dtype), p); P = -torch.einsum('maq,mbq->qab', s.w, e); s.P = P; W = s.W.to(p.dtype); s.F = float(((W@P).abs()**2).sum()); z = (W@(P+s.wa*(P-P.transpose(1, 2))))[..., s.cols].permute(1, 2, 0); r = torch.cat([z.real, z.imag]).ravel()
         if s.wr: y = p.sum(0)*sqrt(s.wr/N/s.M); s.S = float((y.abs()**2).sum())/s.wr; r = torch.cat([r, y.real, y.imag])
         return r, (H, K, g, p, x)

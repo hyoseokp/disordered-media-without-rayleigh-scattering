@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use these particle shapes, this code or these data, please cite the article and this archive.
+type: software
+title: "Disordered media without Rayleigh scattering: particle shapes, code and data"
+authors:
+  - family-names: Park
+    given-names: Hyoseok
+    affiliation: Department of Physics, Chungnam National University
+version: 1.0.0
+date-released: 2026-12-25
+repository-code: https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering
+license: MIT
+references:
+  - type: unpublished
+    title: "Disordered media without Rayleigh scattering"
+    authors:
+      - family-names: Park
+        given-names: Hyoseok
+    year: 2026
+    notes: Manuscript

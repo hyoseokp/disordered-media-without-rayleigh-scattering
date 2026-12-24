@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/figures/*.pdf
+/figures/*.png
+out/
+map_*.npz
+E_*.npz

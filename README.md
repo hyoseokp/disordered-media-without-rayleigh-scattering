@@ -1,0 +1,132 @@
+# Disordered media without Rayleigh scattering
+
+Particle shapes, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea (manuscript, December 2026, not yet published).
+
+Small particles scatter light as the fourth power of the frequency (Rayleigh scattering). Identical spheres do so even at stealthy hyperuniform positions, because every sphere has different neighbors and the local field varies from sphere to sphere. This scattering vanishes if the particles are shaped such that a static field is uniform inside each of them and the same in all of them, even if their positions are random. What remains grows roughly as the eighth power of the frequency. This repository holds such media in two and three dimensions, the programs that make them, and the calculations of the light in them.
+
+All results are numerical. No sample has been made. In three dimensions absorption is neglected.
+
+![Membrane on paraboloids, section, and the resulting particles](docs/images/construction.png)
+
+Construction of the shapes, shown in two dimensions for random positions. A membrane rests on equal paraboloids, one at each particle position. The regions of contact are the particles.
+
+![Field inside identical spheres and inside shaped particles](docs/images/fields.png)
+
+Deviation of the static field from its mean, for identical spheres and for shaped particles at the same stealthy positions (permittivity 12, volume fraction 0.2, cube of edge 5*a* cut out of a periodic box), and the ratio of the spacing *a* to the mean free path &#8467; against the wave number *k* of light in the two media and in spheres at random positions.
+
+![Wave in a slab of spheres and in a slab of shaped particles](docs/images/slabs.png)
+
+A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): identical spheres at random positions and shaped particles at the same positions.
+
+## The media
+
+All lengths are in units of the mean spacing *a*, so that the number density is 1. Permittivities are relative to that of the host.
+
+| files in [`media/`](media) | what |
+|---|---|
+| `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), edge of the cube N<sup>1/3</sup> |
+| `boxes/*_n*_M*.npz` | shaped particles in these cubes, volume fraction 0.2 |
+| `slabs/pat_einc_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2 |
+| `slabs/pat_*.npz` (others) | positions of 204,800 identical spheres with a smooth edge, volume fraction 0.1 |
+| `rods/*.npz` | contours of shaped rods, area fraction 0.35 |
+| `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search, volume fraction 0.1, names KIND_N_window_seed |
+| `spheres_smooth/*.npz`, `polarization/*.npz` | positions in periodic cubes, in units of the edge of the cube |
+
+In the names `rsa` or `R` stands for random positions (random sequential addition), `shu`, `sh` or `S` for stealthy ones, `einc` and `tuned` for shaped particles, `ball` and `spheres` for identical spheres, `rule` for positions at which the density and the dipole fields of the neighbors have no Fourier component in the window, and `all` and `relax` for positions solved for a permittivity of 12.
+
+**Shaped particles in three dimensions.** A medium is stored as positions `x` and heights `h`. The particles are the regions in which the smallest function *u* with
+
+*u* &ge; max<sub>*i*</sub>(*h<sub>i</sub>* &minus; |**r** &minus; **r**<sub>*i*</sub>|&sup2;/2) and &nabla;&sup2;*u* &le; 3*f*/(1 &minus; *f*)
+
+touches the paraboloids on the right. The map of the particles on a grid is calculated from this on a CPU:
+
+```bash
+cd boxes
+python shape.py ../media/boxes/512_shu35_0_n192_M14.npz 96 map.npz      # 12 cells per spacing, some seconds
+```
+
+`map.npz` holds the share of every grid cell that is filled (`s`, periodic) and the edge of the cube (`L`). The heights in the files are adjusted so that the volume of the particles, too, is stealthy for |**Q**| < &pi;/*a* (3.1/*a* in the slab). They belong to the grid in the name of the file (`n` cells per edge). On another grid the volume is stealthy only approximately. For equal fields alone equal heights are enough. The files also contain the volume `V` of each particle, its half axes `axes` (ellipsoid with the same second moments) and the distance `centre` of its centroid from its point.
+
+**Rods.** Rod *i* has its centroid at the complex number `x[i]` (depth + i &times; width) and the radii `r[i]` at 96 equally spaced angles from 0 to 2&pi;:
+
+```python
+import numpy as np
+z = np.load('media/rods/f1265_0.npz')
+t = 2*np.pi*np.arange(96)/96
+contours = z['x'][:, None] + z['r']*np.exp(1j*t)      # (1265, 96), in units of a
+```
+
+`f1265_0` is the sample of Fig. 5 and `f4000_0` one of the same kind that is three times as thick. The faces are part of the calculation of both. A piece cut out of a larger medium scatters more. `r4000_0`, `r500_1` (random positions) and `s500_0` (stealthy positions) fill a periodic square of edge `L`. In a sample with a spacing of 4.5 mm `f1265_0` has a smallest gap of 0.46 mm and a smallest radius of curvature of 0.27 mm.
+
+## Installation
+
+Python 3.10 or newer:
+
+```bash
+git clone https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering
+cd disordered-media-without-rayleigh-scattering
+pip install -r requirements.txt
+```
+
+This is enough for the figures and tables. The programs for the media and waves also need PyTorch 2. The programs that make rod contours need Numba instead. The slabs in the time domain were calculated with CuPy on an NVIDIA GPU.
+
+## Quick checks
+
+```bash
+python figures/fig2.py                    # any of fig1 to fig5 and figS1, from the stored records
+python tables.py                          # numbers of Tables S2 to S14
+cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from their positions: static F and a wave, half a minute
+```
+
+`CPU=1` makes the programs run without a GPU. The full calculations take minutes to more than an hour on one GPU with 96 GB. The commands, running times and the relation of the files to the figures and tables are in [docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+## Limits of the data
+
+- The static scattering coefficient *F* of the shaped particles in three dimensions is set by the grid. It falls as the cells are made smaller. The stored values are upper limits.
+- The waves in periodic boxes rest on few final states, and *a*/&#8467; is good to a factor of about 1.5. The exponents are fits to two to four wave numbers.
+- There is one slab of each kind with 800 spacings, and one polarization at this thickness. With 9 cells per spacing the scattering of the slab of shaped particles for *ka* below about 0.9 is an upper limit.
+- The identical spheres in the slabs with volume fraction 0.1 have a smooth edge of width 0.12*a*. Their numbers do not hold for spheres with a sharp surface.
+- The fields are equal only in the static limit. Above *k* = *K*/2, where *K* is the window of the volume, nothing is guaranteed.
+
+## Contents
+
+| path | content |
+|---|---|
+| [`media/`](media) | positions, particle shapes and rod contours |
+| [`data/`](data) | records behind every figure and table |
+| [`figures/`](figures) | scripts for the figures of the article and of the Supplemental Material |
+| [`tables.py`](tables.py) | numbers of the tables of the Supplemental Material |
+| [`boxes/`](boxes) | shaped particles in periodic boxes: obstacle problem, adjustment of the heights, static solution, waves |
+| [`slabs/`](slabs) | thick slabs in the time domain, making of their patterns |
+| [`rods/`](rods) | contours of rods, static response, multiple scattering, time domain |
+| [`spheres_sharp/`](spheres_sharp) | identical spheres: multipoles without a grid, search for positions |
+| [`spheres_smooth/`](spheres_smooth) | identical spheres with a smooth edge: search and waves |
+| [`polarization/`](polarization) | parallel and crossed scattering of identical spheres |
+| [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | commands and running times |
+
+The programs in these folders are the research programs in the form in which they were used, apart from paths. They are compact and only briefly commented. Each folder is complete in itself, so that some files occur more than once.
+
+For questions, please open an issue.
+
+## Citation
+
+```bibtex
+@unpublished{Park2026Rayleigh,
+  author = {Park, Hyoseok},
+  title  = {Disordered media without {Rayleigh} scattering},
+  year   = {2026},
+  note   = {Manuscript}
+}
+
+@misc{Park2026RayleighData,
+  author = {Park, Hyoseok},
+  title  = {Disordered media without {Rayleigh} scattering: particle shapes, code and data},
+  year   = {2026},
+  url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
+  note   = {Version 1.0.0}
+}
+```
+
+## Licenses
+
+The code is under the [MIT License](LICENSE), the particle shapes and the data are under [CC BY 4.0](LICENSE-DATA.md). The pictures in `docs/images/` are parts of Figs. 1, 3 and 4 of the article and are covered by neither license.

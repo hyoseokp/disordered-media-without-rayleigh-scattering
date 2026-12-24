@@ -1,0 +1,97 @@
+"""Independent check on a Yee grid: a pulse crosses a thick stealthy (or random) slab of sharp spheres; the laterally averaged field gives the extinction length.
+Periodic in x and y, CPML in z, component-wise subpixel permittivity. Units: density 1, c = 1."""
+import os, sys, time, json
+import numpy as np, cupy as cp, torch
+from scipy.optimize import minimize
+from scipy.spatial import cKDTree
+
+SRC = r'''
+extern "C" __global__ void updH(float* Hx,float* Hy,float* Hz,const float* Ex,const float* Ey,const float* Ez,float* py,float* px,const float* b,const float* c,int nx,int ny,int nz,int np,float s){
+ long id=(long)blockIdx.x*blockDim.x+threadIdx.x; long n=(long)nx*ny*nz; if(id>=n) return;
+ int k=id%nz, j=(id/nz)%ny, i=id/((long)ny*nz); long ip=(i+1==nx)?id-(long)(nx-1)*ny*nz:id+(long)ny*nz; long jp=(j+1==ny)?id-(long)(ny-1)*nz:id+nz; long kp=(k+1==nz)?id-(nz-1):id+1;
+ float ex=Ex[id],ey=Ey[id],ez=Ez[id]; float dzy=Ey[kp]-ey, dzx=Ex[kp]-ex;
+ if(np>0){ if(k+1==nz){dzy=-ey;dzx=-ex;} int q=(k<np)?k:((k>=nz-np)?k-nz+2*np:-1); if(q>=0){ long m=((long)i*ny+j)*2*np+q; py[m]=b[k]*py[m]+c[k]*dzy; px[m]=b[k]*px[m]+c[k]*dzx; dzy+=py[m]; dzx+=px[m]; } }
+ Hx[id]+=s*(dzy-(Ez[jp]-ez)); Hy[id]+=s*((Ez[ip]-ez)-dzx); Hz[id]+=s*((Ex[jp]-ex)-(Ey[ip]-ey)); }
+extern "C" __global__ void updE(float* Ex,float* Ey,float* Ez,const float* Hx,const float* Hy,const float* Hz,const float* ax,const float* ay,const float* az,float* py,float* px,const float* b,const float* c,int nx,int ny,int nz,int np,float s){
+ long id=(long)blockIdx.x*blockDim.x+threadIdx.x; long n=(long)nx*ny*nz; if(id>=n) return;
+ int k=id%nz, j=(id/nz)%ny, i=id/((long)ny*nz); long im=(i==0)?id+(long)(nx-1)*ny*nz:id-(long)ny*nz; long jm=(j==0)?id+(long)(ny-1)*nz:id-nz; long km=(k==0)?id+(nz-1):id-1;
+ float hx=Hx[id],hy=Hy[id],hz=Hz[id]; float dzy=hy-Hy[km], dzx=hx-Hx[km];
+ if(np>0){ if(k==0){dzy=hy;dzx=hx;} int q=(k<np)?k:((k>=nz-np)?k-nz+2*np:-1); if(q>=0){ long m=((long)i*ny+j)*2*np+q; py[m]=b[k]*py[m]+c[k]*dzy; px[m]=b[k]*px[m]+c[k]*dzx; dzy+=py[m]; dzx+=px[m]; } }
+ Ex[id]+=s*ax[id]*((hz-Hz[jm])-dzy); Ey[id]+=s*ay[id]*(dzx-(hz-Hz[im])); Ez[id]+=s*az[id]*((hy-Hy[im])-(hx-Hx[jm])); }
+'''
+
+def inv_eps(pos, a, r, dx, shape, comp, sub=4, batch=128):
+    """Component-wise 1/eps at the Yee points of one E component: harmonic mean along the interface normal, arithmetic across."""
+    nx, ny, nz = shape; F = cp.zeros(nx * ny * nz, dtype=cp.float32); W = cp.zeros_like(F); off = np.zeros(3); off[comp] = 0.5
+    R = int(np.ceil(a / dx + 1)); o = cp.arange(-R, R + 2); O = cp.stack(cp.meshgrid(o, o, o, indexing="ij"), -1).reshape(-1, 3); g = (cp.arange(sub) + 0.5) / sub - 0.5
+    S = cp.stack(cp.meshgrid(g, g, g, indexing="ij"), -1).reshape(-1, 3) * dx; P = cp.asarray(pos)
+    for s in range(0, len(pos), batch):
+        p = P[s:s + batch]; b = cp.floor(p / dx).astype(cp.int64); I = b[:, None] + O[None]; d = (I + cp.asarray(off)) * dx - p[:, None]; r2 = (d**2).sum(-1); rad = cp.sqrt(r2)
+        f = (rad < a - 0.87 * dx).astype(cp.float32); e = cp.nonzero(cp.abs(rad - a) <= 0.87 * dx); de = d[e]
+        f[e] = ((((de[:, None] + S[None]) ** 2).sum(-1) < a * a).mean(-1)).astype(cp.float32)
+        m = (f > 0) & (I[..., 2] >= 0) & (I[..., 2] < nz); J = I[m]; ix = ((J[:, 0] % nx) * ny + J[:, 1] % ny) * nz + J[:, 2]; fm = f[m]
+        cp.add.at(F, ix, fm); cp.add.at(W, ix, fm * (d[..., comp][m] ** 2 / cp.maximum(r2[m], 1e-12)).astype(cp.float32))
+    F2 = cp.minimum(F, 1); n2 = cp.where(F > 0, W / cp.maximum(F, 1e-9), 0); return (n2 * (F2 / r + 1 - F2) + (1 - n2) / (1 + (r - 1) * F2)).reshape(shape)
+
+class Yee:
+    def __init__(self, shape, dx, npml=0, cour=0.55):
+        self.shape = shape; self.dx = dx; self.np = npml; self.dt = cour * dx; nx, ny, nz = shape; mod = cp.RawModule(code=SRC); self.kH, self.kE = mod.get_function("updH"), mod.get_function("updE")
+        self.F = [cp.zeros(shape, dtype=cp.float32) for _ in range(6)]; q = max(npml, 1); self.psi = [cp.zeros((nx, ny, 2 * q), dtype=cp.float32) for _ in range(4)]
+        def prof(sh):                                                          # CPML with sigma ~ depth^3 and a small constant alpha
+            z = np.arange(nz) + sh; dep = np.maximum(np.maximum(npml - z, z - (nz - 1 - npml)), 0) / max(npml, 1); sg = 0.8 * 4 / dx * dep**3; al = 0.05 * (1 - dep); bb = np.exp(-(sg + al) * self.dt)
+            return cp.asarray(np.where(dep > 0, bb, 0), dtype=cp.float32), cp.asarray(np.where(dep > 0, sg / (sg + al + 1e-30) * (bb - 1), 0), dtype=cp.float32)
+        self.pH, self.pE = prof(0.5), prof(0.0); self.blk = 256; self.grid = ((nx * ny * nz + self.blk - 1) // self.blk,)
+    def set_eps(self, a): self.a = a
+    def step(self):
+        nx, ny, nz = self.shape; Ex, Ey, Ez, Hx, Hy, Hz = self.F; s = cp.float32(self.dt / self.dx); i = cp.int32
+        self.kH(self.grid, (self.blk,), (Hx, Hy, Hz, Ex, Ey, Ez, self.psi[0], self.psi[1], *self.pH, i(nx), i(ny), i(nz), i(self.np), s))
+        self.kE(self.grid, (self.blk,), (Ex, Ey, Ez, Hx, Hy, Hz, *self.a, self.psi[2], self.psi[3], *self.pE, i(nx), i(ny), i(nz), i(self.np), s))
+
+def make_slab(Lx, Lz, K, phi, seed, dev, kind="shu"):
+    """Stealthy (0<|q|<K) or random hard-sphere pattern in an Lx x Lx x Lz periodic box at unit density. Lx, Lz and the number of points are integers."""
+    N = int(round(Lx * Lx * Lz)); B = np.array([Lx, Lx, Lz], float); D = (6 * phi / np.pi) ** (1 / 3) * 1.0001; rng = np.random.default_rng(3000 + seed)
+    if kind == "rsa":
+        x = np.empty((N, 3)); n = 0; cell = {}; h = D; m = np.floor(B / h).astype(int)
+        while n < N:
+            p = rng.random(3); c = tuple((p * m).astype(int)); ok = True
+            for i in range(27):
+                e = (np.array(c) + [i // 9 - 1, i // 3 % 3 - 1, i % 3 - 1]) % m
+                for j in cell.get(tuple(e), ()):
+                    d = x[j] - p; d -= np.round(d)
+                    if ((d * B) ** 2).sum() < D * D: ok = False; break
+                if not ok: break
+            if ok: x[n] = p; cell.setdefault(c, []).append(n); n += 1
+        return x * B, dict(S=np.nan, dmin=D)
+    m = (np.floor(K * B / 2 / np.pi)).astype(int) + 1; g = np.stack(np.meshgrid(*[np.arange(-i, i + 1) for i in m], indexing="ij"), -1).reshape(-1, 3); q = 2 * np.pi * g / B; q2 = (q**2).sum(1); g = g[(q2 > 0) & (q2 < K * K)]
+    f = np.where(g[:, 0] != 0, g[:, 0], np.where(g[:, 1] != 0, g[:, 1], g[:, 2])); g = g[f > 0]; G = torch.tensor(g, device=dev, dtype=torch.float64); M = len(g); ch = max(1, int(4e8 // N) if dev == "cuda" and torch.cuda.get_device_properties(0).total_memory > 4e10 else int(5e6 // N))
+    def stealth(y):
+        E = 0.0; gr = torch.zeros_like(y)
+        for s in range(0, M, ch):
+            H = G[s:s + ch]; ph = -2 * np.pi * (y @ H.T); c, sn = torch.cos(ph), torch.sin(ph); a, b = c.sum(0), sn.sum(0); E += float((a * a + b * b).sum()); gr += 4 * np.pi * ((sn * a - c * b) @ H)
+        return E / N, gr / N
+    def core(y):
+        X = y % 1.0; X[X >= 1] = 0; p = cKDTree(X * B, boxsize=B).query_pairs(D, output_type="ndarray"); g3 = np.zeros_like(y)
+        if len(p) == 0: return 0.0, g3
+        d = X[p[:, 0]] - X[p[:, 1]]; d = (d - np.round(d)) * B; r = np.sqrt((d**2).sum(1)) + 1e-300; u = 1 - r / D; w = (-20 * u / D / r)[:, None] * d * B; np.add.at(g3, p[:, 0], w); np.add.at(g3, p[:, 1], -w); return 10 * float((u**2).sum()), g3
+    def fun(v):
+        y = v.reshape(-1, 3); E, g1 = stealth(torch.tensor(y, device=dev)); e2, g2 = core(y); return E + e2, (g1.cpu().numpy() + g2).ravel()
+    v = rng.random((N, 3)).ravel()
+    for _ in range(4):
+        res = minimize(fun, v, jac=True, method="L-BFGS-B", options=dict(maxiter=4000, maxfun=8000, maxcor=20, ftol=0, gtol=1e-300, maxls=40)); v = res.x
+        if res.fun < 1e-18: break
+    X = v.reshape(-1, 3) % 1.0; X[X >= 1] = 0; return X * B, dict(S=stealth(torch.tensor(X, device=dev))[0] / M, dmin=float(cKDTree(X * B, boxsize=B).query(X * B, k=2)[0][:, 1].min()), M=M, chi=M / 3 / N, nfev=res.nfev)
+
+def task(a, dev):
+    """Pulse through the slab; stores the laterally averaged Ex(z,t) every 'dec' steps."""
+    t0 = time.time(); Lx, Lz, dx, r, phi = a["Lx"], a["Lz"], a["dx"], a["ratio"], a["phi"]; f = os.path.join(os.path.dirname(a["file"]), "pat", f"slab_{a['pat']}_{Lx}x{Lz}_s{a['seed']}.npz")
+    if not os.path.exists(f):
+        x, info = make_slab(Lx, Lz, a["K"], phi, a["seed"], dev, a["pat"]); np.savez(f, x=x, **info); print(f"slab pattern {f} {info} {time.time()-t0:.0f}s", flush=True)
+    x = np.load(f)["x"]; rad = (3 * phi / (4 * np.pi)) ** (1 / 3); pad = 3.0; npml = 16; nx = int(round(Lx / dx)); dx = Lx / nx; zoff = npml * dx + pad; nz = int(np.ceil((Lz + 2 * rad + 2 * pad) / dx)) + 2 * npml; pos = x + np.array([0, 0, zoff + rad])
+    if a.get("pol", 0) == 1: pos = pos[:, [1, 0, 2]] * np.array([1, 1, 1])      # second polarisation = the sample mirrored about x = y
+    torch.cuda.empty_cache(); y = Yee((nx, nx, nz), dx, npml); y.set_eps([inv_eps(pos, rad, r, dx, y.shape, c) for c in range(3)]); ke = npml + int(0.6 * pad / dx); w0, bw = a["w0"], a["bw"]; tau = 2 / bw; ts = 4 * tau
+    n = int(a["T"] / y.dt); dec = max(1, int(0.12 * 2 * np.pi / w0 / y.dt)); rec = []; t1 = time.time()
+    for m in range(n):
+        y.step(); tt = m * y.dt; y.F[0][:, :, ke] += cp.float32(np.exp(-((tt - ts) / tau) ** 2) * np.sin(w0 * (tt - ts))) if tt < 2 * ts else cp.float32(0)
+        if m % dec == 0: rec.append(y.F[0].reshape(-1, nz).mean(0))
+    cp.cuda.Device().synchronize(); sec = time.time() - t1; A = cp.asnumpy(cp.stack(rec)).astype(np.float32); st = max(1, int(0.12 / dx)); np.savez_compressed(a["file"], A=A[:, ::st], t=np.arange(len(A)) * dec * y.dt, z=(np.arange(nz) * dx - zoff)[::st], w0=w0, bw=bw, dx=dx, ratio=r, Lz=Lz, rad=rad)
+    return dict(cells=int(np.prod(y.shape)), steps=n, rate=float(np.prod(y.shape)) * n / sec, sec_run=sec, sec_all=time.time() - t0)

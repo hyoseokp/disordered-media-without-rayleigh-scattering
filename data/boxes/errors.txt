@@ -1,0 +1,79 @@
+../media/boxes/216_0.35_0.83_0_n96_M9.npz N=216 fill 0.2000 KW 3.312 density in the window 8.7e-16
+draw 0 v=0 u=0 r=4: static F 5.48e-08 added/formula for this draw 0.00 2s
+   wave k/KW=0.2: 1/(kl) 7.27e-09 added 0.00e+00 formula (average) 0.00e+00 residual 5e-10 6s
+   wave k/KW=0.4: 1/(kl) 4.06e-07 added 0.00e+00 formula (average) 0.00e+00 residual 7e-09 26s
+draw 0 v=0 u=0 r=12: static F 4.18e-07 added/formula for this draw 0.00 27s
+   wave k/KW=0.2: 1/(kl) 5.20e-08 added 0.00e+00 formula (average) 0.00e+00 residual 7e-09 32s
+   wave k/KW=0.4: 1/(kl) 2.59e-06 added 0.00e+00 formula (average) 0.00e+00 residual 3e-09 38s
+draw 0 v=0.01 u=0 r=4: static F 4.79e-05 added/formula for this draw 0.78 38s
+   wave k/KW=0.2: 1/(kl) 1.33e-06 added 1.33e-06 formula (average) 1.07e-06 residual 6e-09 42s
+   wave k/KW=0.4: 1/(kl) 7.77e-06 added 7.37e-06 formula (average) 8.56e-06 residual 6e-09 62s
+draw 0 v=0.01 u=0 r=12: static F 1.23e-04 added/formula for this draw 0.85 63s
+   wave k/KW=0.2: 1/(kl) 3.35e-06 added 3.30e-06 formula (average) 2.51e-06 residual 6e-09 68s
+   wave k/KW=0.4: 1/(kl) 1.95e-05 added 1.69e-05 formula (average) 2.01e-05 residual 4e-09 73s
+draw 0 v=0.003 u=0 r=4: static F 4.39e-06 added/formula for this draw 0.79 74s
+   wave k/KW=0.2: 1/(kl) 1.26e-07 added 1.19e-07 formula (average) 9.63e-08 residual 4e-09 77s
+   wave k/KW=0.4: 1/(kl) 1.09e-06 added 6.88e-07 formula (average) 7.71e-07 residual 1e-08 97s
+draw 0 v=0.003 u=0 r=12: static F 1.18e-05 added/formula for this draw 0.88 98s
+   wave k/KW=0.2: 1/(kl) 3.53e-07 added 3.01e-07 formula (average) 2.26e-07 residual 6e-09 103s
+   wave k/KW=0.4: 1/(kl) 4.26e-06 added 1.68e-06 formula (average) 1.81e-06 residual 9e-09 108s
+draw 0 v=0 u=0.01 r=4: static F 1.08e-05 added/formula for this draw 0.87 109s
+   wave k/KW=0.2: 1/(kl) 2.11e-08 added 1.38e-08 formula (average) 3.48e-08 residual 6e-09 112s
+   wave k/KW=0.4: 1/(kl) 1.37e-06 added 9.66e-07 formula (average) 1.11e-06 residual 7e-09 131s
+draw 0 v=0 u=0.01 r=12: static F 2.98e-05 added/formula for this draw 1.01 132s
+   wave k/KW=0.2: 1/(kl) 8.44e-08 added 3.24e-08 formula (average) 8.16e-08 residual 7e-09 137s
+   wave k/KW=0.4: 1/(kl) 5.32e-06 added 2.73e-06 formula (average) 2.61e-06 residual 1e-08 142s
+draw 0 v=0.01 u=0.01 r=4: static F 5.89e-05 added/formula for this draw 0.80 143s
+   wave k/KW=0.2: 1/(kl) 1.67e-06 added 1.66e-06 formula (average) 1.11e-06 residual 8e-09 147s
+   wave k/KW=0.4: 1/(kl) 8.00e-06 added 7.59e-06 formula (average) 9.68e-06 residual 3e-09 168s
+draw 0 v=0.01 u=0.01 r=12: static F 1.50e-04 added/formula for this draw 0.87 169s
+   wave k/KW=0.2: 1/(kl) 4.14e-06 added 4.09e-06 formula (average) 2.59e-06 residual 8e-09 174s
+   wave k/KW=0.4: 1/(kl) 2.03e-05 added 1.77e-05 formula (average) 2.27e-05 residual 4e-09 179s
+draw 1 v=0.01 u=0 r=4: static F 5.60e-05 added/formula for this draw 0.77 180s
+   wave k/KW=0.2: 1/(kl) 2.89e-07 added 2.82e-07 formula (average) 1.07e-06 residual 8e-09 184s
+   wave k/KW=0.4: 1/(kl) 8.19e-06 added 7.79e-06 formula (average) 8.56e-06 residual 6e-09 204s
+draw 1 v=0.01 u=0 r=12: static F 1.43e-04 added/formula for this draw 0.84 205s
+   wave k/KW=0.2: 1/(kl) 8.10e-07 added 7.58e-07 formula (average) 2.51e-06 residual 7e-09 210s
+   wave k/KW=0.4: 1/(kl) 2.03e-05 added 1.77e-05 formula (average) 2.01e-05 residual 7e-09 216s
+draw 1 v=0.003 u=0 r=4: static F 5.11e-06 added/formula for this draw 0.77 217s
+   wave k/KW=0.2: 1/(kl) 4.14e-08 added 3.41e-08 formula (average) 9.63e-08 residual 7e-09 220s
+   wave k/KW=0.4: 1/(kl) 1.13e-06 added 7.23e-07 formula (average) 7.71e-07 residual 9e-09 240s
+draw 1 v=0.003 u=0 r=12: static F 1.36e-05 added/formula for this draw 0.86 241s
+   wave k/KW=0.2: 1/(kl) 1.52e-07 added 9.98e-08 formula (average) 2.26e-07 residual 9e-09 247s
+   wave k/KW=0.4: 1/(kl) 4.30e-06 added 1.72e-06 formula (average) 1.81e-06 residual 8e-09 252s
+draw 1 v=0 u=0.01 r=4: static F 1.67e-05 added/formula for this draw 0.85 253s
+   wave k/KW=0.2: 1/(kl) 5.49e-08 added 4.76e-08 formula (average) 3.48e-08 residual 6e-09 257s
+   wave k/KW=0.4: 1/(kl) 1.62e-06 added 1.22e-06 formula (average) 1.11e-06 residual 8e-09 274s
+draw 1 v=0 u=0.01 r=12: static F 4.47e-05 added/formula for this draw 0.96 275s
+   wave k/KW=0.2: 1/(kl) 1.91e-07 added 1.39e-07 formula (average) 8.16e-08 residual 9e-09 280s
+   wave k/KW=0.4: 1/(kl) 5.55e-06 added 2.96e-06 formula (average) 2.61e-06 residual 7e-09 286s
+draw 1 v=0.01 u=0.01 r=4: static F 6.42e-05 added/formula for this draw 0.70 286s
+   wave k/KW=0.2: 1/(kl) 3.74e-07 added 3.66e-07 formula (average) 1.11e-06 residual 6e-09 290s
+   wave k/KW=0.4: 1/(kl) 8.75e-06 added 8.34e-06 formula (average) 9.68e-06 residual 2e-09 310s
+draw 1 v=0.01 u=0.01 r=12: static F 1.63e-04 added/formula for this draw 0.75 310s
+   wave k/KW=0.2: 1/(kl) 9.28e-07 added 8.76e-07 formula (average) 2.59e-06 residual 9e-09 316s
+   wave k/KW=0.4: 1/(kl) 2.10e-05 added 1.84e-05 formula (average) 2.27e-05 residual 5e-09 321s
+draw 2 v=0.01 u=0 r=4: static F 5.50e-05 added/formula for this draw 0.80 322s
+   wave k/KW=0.2: 1/(kl) 3.69e-07 added 3.62e-07 formula (average) 1.07e-06 residual 3e-09 325s
+   wave k/KW=0.4: 1/(kl) 9.36e-06 added 8.95e-06 formula (average) 8.56e-06 residual 3e-09 347s
+draw 2 v=0.01 u=0 r=12: static F 1.41e-04 added/formula for this draw 0.88 347s
+   wave k/KW=0.2: 1/(kl) 9.51e-07 added 8.99e-07 formula (average) 2.51e-06 residual 7e-09 353s
+   wave k/KW=0.4: 1/(kl) 2.32e-05 added 2.06e-05 formula (average) 2.01e-05 residual 9e-09 359s
+draw 2 v=0.003 u=0 r=4: static F 5.06e-06 added/formula for this draw 0.81 359s
+   wave k/KW=0.2: 1/(kl) 3.82e-08 added 3.09e-08 formula (average) 9.63e-08 residual 4e-09 363s
+   wave k/KW=0.4: 1/(kl) 1.30e-06 added 8.91e-07 formula (average) 7.71e-07 residual 7e-09 382s
+draw 2 v=0.003 u=0 r=12: static F 1.37e-05 added/formula for this draw 0.92 383s
+   wave k/KW=0.2: 1/(kl) 1.31e-07 added 7.92e-08 formula (average) 2.26e-07 residual 7e-09 388s
+   wave k/KW=0.4: 1/(kl) 4.76e-06 added 2.17e-06 formula (average) 1.81e-06 residual 3e-09 393s
+draw 2 v=0 u=0.01 r=4: static F 1.47e-05 added/formula for this draw 0.86 394s
+   wave k/KW=0.2: 1/(kl) 7.67e-08 added 6.94e-08 formula (average) 3.48e-08 residual 6e-09 397s
+   wave k/KW=0.4: 1/(kl) 1.14e-06 added 7.30e-07 formula (average) 1.11e-06 residual 9e-09 417s
+draw 2 v=0 u=0.01 r=12: static F 3.97e-05 added/formula for this draw 0.98 417s
+   wave k/KW=0.2: 1/(kl) 3.28e-07 added 2.76e-07 formula (average) 8.16e-08 residual 8e-09 422s
+   wave k/KW=0.4: 1/(kl) 4.34e-06 added 1.75e-06 formula (average) 2.61e-06 residual 4e-09 428s
+draw 2 v=0.01 u=0.01 r=4: static F 7.23e-05 added/formula for this draw 0.85 429s
+   wave k/KW=0.2: 1/(kl) 3.87e-07 added 3.80e-07 formula (average) 1.11e-06 residual 8e-09 432s
+   wave k/KW=0.4: 1/(kl) 9.44e-06 added 9.03e-06 formula (average) 9.68e-06 residual 3e-09 452s
+draw 2 v=0.01 u=0.01 r=12: static F 1.84e-04 added/formula for this draw 0.92 452s
+   wave k/KW=0.2: 1/(kl) 1.19e-06 added 1.14e-06 formula (average) 2.59e-06 residual 7e-09 458s
+   wave k/KW=0.4: 1/(kl) 2.32e-05 added 2.06e-05 formula (average) 2.27e-05 residual 4e-09 463s

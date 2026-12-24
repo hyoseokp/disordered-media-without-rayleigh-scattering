@@ -1,5 +1,7 @@
 # Disordered media without Rayleigh scattering
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25613492.svg)](https://doi.org/10.5281/zenodo.25613492)
+
 Particle shapes, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea (manuscript, December 2026, not yet published).
 
 Small particles scatter light as the fourth power of the frequency (Rayleigh scattering). Identical spheres do so even at stealthy hyperuniform positions, because every sphere has different neighbors and the local field varies from sphere to sphere. This scattering vanishes if the particles are shaped such that a static field is uniform inside each of them and the same in all of them, even if their positions are random. What remains grows roughly as the eighth power of the frequency. This repository holds such media in two and three dimensions, the programs that make them, and the calculations of the light in them.
@@ -123,6 +125,7 @@ For questions, please open an issue.
   title  = {Disordered media without {Rayleigh} scattering: particle shapes, code and data},
   year   = {2026},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
+  doi    = {10.5281/zenodo.25613492},
   note   = {Version 1.0.0}
 }
 ```

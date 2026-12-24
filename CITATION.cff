@@ -7,6 +7,7 @@ authors:
     given-names: Hyoseok
     affiliation: Department of Physics, Chungnam National University
 version: 1.0.0
+doi: 10.5281/zenodo.25613492
 date-released: 2026-12-25
 repository-code: https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering
 license: MIT

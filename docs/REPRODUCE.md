@@ -9,7 +9,7 @@ The commands of the first section are run from the root of the repository, all o
 | Fig. 1 | `python figures/fig1.py` | `data/figures/`, `data/boxes/` |
 | Fig. 2 | `python figures/fig2.py` | `data/boxes/exact.jsonl`, `data/spheres_sharp/fig2a.jsonl` |
 | Fig. 3 | `python figures/fig3.py` | none, it solves the two-dimensional problem itself (about a minute) |
-| Fig. 4 | `python figures/fig4.py` | `data/slabs/slabs_800.jsonl`, `cut_*_H400.npz` |
+| Fig. 4 | `python figures/fig4.py` | `data/slabs/slabs_torchfdtd.jsonl`, `cut_*_H400.npz` |
 | Fig. 5 | `python figures/fig5.py` | `media/rods/f1265_0.npz`, `data/rods/multiple_scattering.jsonl` |
 | Fig. S1 | `python figures/figS1.py` | `data/spheres_sharp/`, `data/search/`, `data/slabs/slabs_800.jsonl` |
 | Table S2, small wave vectors, rods | `python tables.py bloch` | `data/rods/bloch.jsonl` |
@@ -20,18 +20,18 @@ The commands of the first section are run from the root of the repository, all o
 | Table S9, searches | `python tables.py search` | `data/search/` |
 | Table S10, sharp spheres | `python tables.py sharp` | `data/spheres_sharp/` |
 | Table S11, smooth edge | `python tables.py smooth` | `data/spheres_smooth/` |
-| Table S12, slabs of 800 spacings | `python tables.py slabs` | `data/slabs/slabs_800.jsonl` |
+| Table S12, slabs of 800 spacings, and other grids | `python tables.py slabs` | `data/slabs/slabs_800.jsonl`, `slabs_torchfdtd.jsonl` |
 | slabs of 96 spacings (text) | `python tables.py slabs96` | `data/slabs/slabs_96.jsonl` |
 | Table S13, errors | `python tables.py errors` | `data/boxes/errors.txt` |
 | Table S14, rods | `python tables.py rods` | `data/rods/multiple_scattering.jsonl` |
 
 The figures are written to `figures/`. The font is Arial. Without it matplotlib takes another one and the figures look slightly different. Table S1 is a list of the patterns and has no script. For Table S13 the values of the identical spheres are written in the script: the wave solution at permittivity 4 and the static law at 12. `tables.py polarization` prints all grids and box sizes. The table holds those with 1000 spheres and a grid of 192.
 
-The records are text files with one JSON object per line. The most important keys are `ratio` (permittivity of the particles), `F` (static scattering coefficient, 1/&#8467; = *k*&#8308;*F*/6&pi;), `eps` (effective permittivity), `k` (wave number in the medium), `inv_kl` (1/(*k*&#8467;)), `n` (grid points per edge), `res` (residual of the solver), and for slabs `T`, `R`, `fwd`, `bwd` (transmitted, reflected, and scattered power in front of and behind the slab, relative to the incident power). In `slabs_800.jsonl` `k` is given in units of `K2` = 2.3509/*a*. In `data/rods/multiple_scattering.jsonl` `T`, `R`, `loss`, `absorb` and `side` (share scattered to the side) hold three values for beams centered at `y0` = &minus;9, 0 and 9 *a*. Fig. 5 and Table S14 use the mean. The runs in `time_domain.jsonl` have one beam at `y0` = 0 and no absorption, with `n` = 24, 36 and 48 cells per spacing. They have to be compared with the second of the three values (`tan` = 1e-4, no taper), not with the mean: `side` then agrees within 2% for `n` = 48. In `data/boxes/` the medium `equal_heights` has equal inner fields but no adjusted volume.
+The records are text files with one JSON object per line. The most important keys are `ratio` (permittivity of the particles), `F` (static scattering coefficient, 1/&#8467; = *k*&#8308;*F*/6&pi;), `eps` (effective permittivity), `k` (wave number in the medium), `inv_kl` (1/(*k*&#8467;)), `n` (grid points per edge), `res` (residual of the solver), and for slabs `T`, `R`, `fwd`, `bwd` (transmitted, reflected, and scattered power in front of and behind the slab, relative to the incident power). In `slabs_800.jsonl` and `slabs_torchfdtd.jsonl` `k` is given in units of `K2` = 2.3509/*a*, and `m` is the number of cells per spacing (9 in `slabs_800.jsonl` if not given). In `data/rods/multiple_scattering.jsonl` `T`, `R`, `loss`, `absorb` and `side` (share scattered to the side) hold three values for beams centered at `y0` = &minus;9, 0 and 9 *a*. Fig. 5 and Table S14 use the mean. The runs in `time_domain.jsonl` have one beam at `y0` = 0 and no absorption, with `n` = 24, 36 and 48 cells per spacing. They have to be compared with the second of the three values (`tan` = 1e-4, no taper), not with the mean: `side` then agrees within 2% for `n` = 48. In `data/boxes/` the medium `equal_heights` has equal inner fields but no adjusted volume.
 
 ## Requirements of the programs
 
-The programs need PyTorch 2, those of `slabs/` also CuPy. `uni.py`, `slabgeo.py`, `slabpat.py`, `conv.py` and `stat2.py` in `rods/` need Numba and no PyTorch. A release of Numba accepts only certain versions of NumPy. The programs ran with Numba 0.60.0 and NumPy 1.26.4, whereas Numba 0.60.0 refuses NumPy 2.4. A separate environment for Numba avoids the conflict. The times are minutes on one GPU with 96 GB (NVIDIA GH200) unless something else is said. Where a program is marked with "CPU", it also runs without a GPU, with `CPU=1` in the environment or with `cpu` as the last argument. This is only practical for small cases.
+The programs need PyTorch 2, those of `slabs/` also CuPy, and `fdtd_*.py` in `slabs/` [TorchFDTD](https://github.com/hyoseokp/TorchFDTD) 1.8.0. `uni.py`, `slabgeo.py`, `slabpat.py`, `conv.py` and `stat2.py` in `rods/` need Numba and no PyTorch. A release of Numba accepts only certain versions of NumPy. The programs ran with Numba 0.60.0 and NumPy 1.26.4, whereas Numba 0.60.0 refuses NumPy 2.4. A separate environment for Numba avoids the conflict. The times are minutes on one GPU with 96 GB (NVIDIA GH200) unless something else is said. Where a program is marked with "CPU", it also runs without a GPU, with `CPU=1` in the environment or with `cpu` as the last argument. This is only practical for small cases.
 
 ## Shaped particles in periodic boxes, `boxes/`
 
@@ -63,14 +63,26 @@ Heights that vary slowly in space, two dimensions, 20 s on the CPU: `python slow
 mkdir -p out
 python chk.py                                                                    # a minute on the GPU, against stored numbers
 S="12/soft/800x,400,200,100/6 4/soft/800x,400,200,100/6"
-python einc.py out/res einc 16 800 $S                                            # shaped particles, 75 min with sharp faces
-python einc.py out/res ball 16 800 $S                                            # identical spheres at the same positions, 40 min
+python einc.py out/res einc 16 800 $S                                            # shaped particles, 9 cells per spacing (text on faces), 75 min with sharp faces
 python pat.py rsa 16 800 60; python pat.py sh35 16 800 600                       # positions for spheres with a smooth edge
 python pat.py sh20 16 800 600; python pat.py rule 16 800 1200; python pat.py relax 16 800 2400      # 70 min
 for p in rsa sh20 sh35 rule relax; do for r in 12 4; do python wave.py out/res $p $r soft 800x,400,200,100; done; done      # 13 to 20 min each pair of lines
 ```
 
-`einc.py` and `wave.py` keep the field in a section (files `out/cut_*`) for the slabs of Fig. 4(a, b). `wave.py` needs the pattern as `out/pat_KIND.npz`; the stored ones are in `media/slabs/`. The start positions of the slabs of shaped particles and of spheres with a sharp surface are in `slabs/data/rsa_16_800.npy`. The programs were written for a GPU. With `CPU=1` they run on small cells with the kernels of `cpuyee.py`.
+`wave.py` needs the pattern as `out/pat_KIND.npz`; the stored ones are in `media/slabs/`. The start positions of the slabs of shaped particles and of spheres with a sharp surface are in `slabs/data/rsa_16_800.npy`. The programs were written for a GPU. With `CPU=1` they run on small cells with the kernels of `cpuyee.py`.
+
+The slabs of Fig. 4 and the tests of the grid were calculated with TorchFDTD. It does the time steps, the absorbing layers, the source and the monitors. The permittivity on the grid is made by `medium()` of `wave.py` and handed over as a tensor. Arguments: name of the records, pattern in `media/slabs/`, cells per spacing, steps of the height adjustment on a new grid, thickness with polarizations.
+
+```bash
+python fdtd_run.py ball ball_H800 12 0 800x                                      # 1 h; identical spheres
+python fdtd_run.py ball ball_H800 12 0 400xy                                     # with the field of Fig. 4(a)
+python fdtd_run.py einc einc_H800 12 3 400xy                                     # shaped particles, with the field of Fig. 4(b)
+python fdtd_run800.py map; python fdtd_run800.py run                             # shaped particles, 800 spacings; two processes, since the memory is nearly full
+python fdtd_run.py ball ball_H800 12 0 200x 100x; python fdtd_run.py einc einc@12_H200 12 0 200x 100x
+python fdtd_run.py ball ball_H800 16 0 200x 100x; python fdtd_run.py einc einc@12_H200 16 3 200x 100x      # finer grid
+python fdtd_run.py ball ball_H800 12 0 300x; python fdtd_run.py ball ball_H800 16 0 300x
+for m in 9 12 16; do python fdtd_run.py rsa rsa $m 0 200x; done; python fdtd_run.py sh20 sh20 12 0 200x    # smooth edge
+```
 
 Slabs of 48 and 96 spacings with both polarizations and four permittivities:
 

@@ -85,11 +85,15 @@ def smooth():
     for r in (4,12):out(f'solved for {r}',np.exp(np.log(st).mean(0)-np.mean([np.log(F(f'm13_r{r}_p100_w120_s{s}','silent')) for s in range(4)],0)))
 def slabs():
     """Table S12: slabs of 800 spacings, soft faces, mean over ka = 0.92 to 1.10"""
-    from slabs_data import rec,b
-    for k,n in (('rsa','random, smooth edge'),('sh20','stealthy, 4.1/a, smooth edge'),('sh35','stealthy, 5.0/a, smooth edge'),('rule','dipole rule, smooth edge'),('relax','solved for 12, smooth edge'),('ball','random, sharp spheres, f = 0.2'),('einc','random, shaped, f = 0.2')):
+    from slabs_data import rec,rect,b
+    for k,n in (('rsa','random, smooth edge'),('sh20','stealthy, 4.1/a, smooth edge'),('sh35','stealthy, 5.0/a, smooth edge'),('rule','dipole rule, smooth edge'),('relax','solved for 12, smooth edge')):
         t=f'{n:32s}'
         for r in (12.,4.):T,R,S=rec(k,r,'soft',800.,pols=(0,));t+=f' | eps_p {r:g}: transmitted {b(T,.39,.47).mean():.4f} scattered {b(S,.39,.47).mean():.1e}'
         print(t)
+    print('random positions, sharp surfaces, f = 0.2, eps_p 12, TorchFDTD (Fig. 4)')
+    for k,n in (('ball','identical spheres'),('einc','shaped')):T,R,S=rect(k,800.);print(f'{n:32s} | transmitted {b(T,.39,.47).mean():.4f} scattered {b(S,.39,.47).mean():.1e}')
+    print('transmission with other grids (cells per spacing, thickness)')
+    for k,m,H in (('ball',12,200.),('ball',16,200.),('ball',12,300.),('ball',16,300.),('einc',12,200.),('einc',16,200.),('rsa',9,200.),('rsa',12,200.),('rsa',16,200.)):print(f'{k:5s} {m:3d} {H:4.0f}  {b(rect(k,H,m)[0],.39,.47).mean():.4f}')
 def slabs96():
     """Text on slabs of 96 spacings at stealthy places: scattered share of identical spheres divided by that of the shaped particles, both polarizations"""
     R=[r for r in rows('slabs/slabs_96.jsonl') if (r['places'],r['H'],r['taper'],r['cells'])==('shu35',96,10,12)];I=((.18,.26),(.26,.34),(.34,.42),(.42,.48));print('eps_p  ka =',', '.join(f'{3.1*a:.2f} to {3.1*b:.2f}' for a,b in I))

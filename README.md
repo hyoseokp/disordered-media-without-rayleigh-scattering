@@ -1,6 +1,6 @@
 # Disordered media without Rayleigh scattering
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25613492.svg)](https://doi.org/10.5281/zenodo.25613492)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25613491.svg)](https://doi.org/10.5281/zenodo.25613491)
 
 Particle shapes, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea (manuscript, December 2026, not yet published).
 
@@ -28,7 +28,9 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 |---|---|
 | `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), in units of *a*, edge of the cube N<sup>1/3</sup> |
 | `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S13), volume fraction 0.2 |
-| `slabs/pat_einc_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2 |
+| `slabs/pat_einc@12_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2, heights for 12 cells per spacing (Fig. 4) |
+| `slabs/pat_einc_H800.npz`, `slabs/pat_einc@12_H200.npz` | the same for 9 cells per spacing, and 51,200 particles in a cell of 16 &times; 16 &times; 200 |
+| `slabs/pat_ball_H800.npz` | identical spheres at the positions of the slab of 800 spacings, volume fraction 0.2 |
 | `slabs/pat_*.npz` (others) | positions of 204,800 identical spheres with a smooth edge, volume fraction 0.1 |
 | `rods/*.npz` | contours of shaped rods, area fraction 0.35 |
 | `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search in periodic cubes, in units of the edge of the cube, volume fraction 0.1, names KIND_N_window_seed |
@@ -70,7 +72,7 @@ cd disordered-media-without-rayleigh-scattering
 pip install -r requirements.txt
 ```
 
-This is enough for the figures and tables. The programs for the media and waves also need PyTorch 2. The programs that make rod contours need Numba instead. The slabs in the time domain were calculated with CuPy on an NVIDIA GPU.
+This is enough for the figures and tables. The programs for the media and waves also need PyTorch 2. The programs that make rod contours need Numba instead. The slabs of Fig. 4 were calculated with [TorchFDTD](https://github.com/hyoseokp/TorchFDTD) 1.8.0, the other slabs with our own programs in CuPy, all on an NVIDIA GPU.
 
 ## Quick checks
 
@@ -86,7 +88,7 @@ cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from thei
 
 - The static scattering coefficient *F* of the shaped particles in three dimensions is set by the grid. It falls as the cells are made smaller. The stored values are upper limits.
 - The waves in periodic boxes rest on few final states, and *a*/&#8467; is good to a factor of about 1.5. The exponents are fits to two to four wave numbers.
-- There is one slab of each kind with 800 spacings, and one polarization at this thickness. With 9 cells per spacing the scattering of the slab of shaped particles for *ka* below about 0.9 is an upper limit.
+- There is one slab of each kind with 800 spacings, and one polarization at this thickness. With 12 cells per spacing the scattering of the slab of shaped particles for *ka* below about 0.8 is an upper limit. The transmission of the identical spheres is 0.57 at 800 spacings and *ka* about 1. An extrapolation from 12 and 16 cells gives 0.59.
 - The identical spheres in the slabs with volume fraction 0.1 have a smooth edge of width 0.12*a*. Their numbers do not hold for spheres with a sharp surface.
 - The fields are equal only in the static limit. Above *k* = *K*/2, where *K* is the window of the volume, nothing is guaranteed.
 
@@ -124,11 +126,15 @@ For questions, please open an issue.
   author = {Park, Hyoseok},
   title  = {Disordered media without {Rayleigh} scattering: particle shapes, code and data},
   year   = {2026},
-  doi    = {10.5281/zenodo.25613492},
+  doi    = {10.5281/zenodo.25613491},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
-  note   = {Version 1.0.0}
+  note   = {Version 1.1.0}
 }
 ```
+
+## Changes
+
+**1.1.0** The slabs of Fig. 4 were calculated again with TorchFDTD, with 12 instead of 9 cells per spacing and the full permittivity tensor at the surfaces of the identical spheres. Version 1.0.0 used only its diagonal components for these spheres, which gave too much scattering (transmission 0.41 instead of 0.57 at 800 spacings). The old records of the spheres were removed. `spheres_sharp/mp.py` was corrected for permittivities below 1.
 
 ## Licenses
 

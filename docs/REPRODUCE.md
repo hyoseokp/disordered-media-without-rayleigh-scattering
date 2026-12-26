@@ -53,7 +53,7 @@ The program adjusts the heights, stores the medium in `out/` and appends the res
 
 Errors of size and position (Table S13): `python errors.py $B/216_0.35_0.83_0_n96_M9.npz .003/0,.01/0,0/.01,.01/.01 4,12 .2,.4 3`.
 
-Pictures of Fig. 1(a, b), on the CPU with about 15 GB of memory: `python fields.py build 192`, `python fields.py field 192 spheres 2`, `python fields.py field 192 tuned 2`, then `python render_box.py spheres box_spheres.png 2000` and the same with `tuned` (picture `box_shaped.png`).
+Pictures of Fig. 1(b, c), on the CPU with about 15 GB of memory: `python fields.py build 192`, `python fields.py field 192 spheres 2`, `python fields.py field 192 tuned 2`, then `python render_box.py spheres box_spheres.png 2000` and the same with `tuned` (picture `box_shaped.png`). Fig. 1(a): the same with `MEDIUM=rsa_0` in the environment for `fields.py`, kind `spheres`, picture `box_random.png`. The maps and fields of the two media have the same file names.
 
 Heights that vary slowly in space, two dimensions, 20 s on the CPU: `python slow_heights.py`.
 
@@ -69,14 +69,16 @@ python pat.py sh20 16 800 600; python pat.py rule 16 800 1200; python pat.py rel
 for p in rsa sh20 sh35 rule relax; do for r in 12 4; do python wave.py out/res $p $r soft 800x,400,200,100; done; done      # 13 to 20 min each pair of lines
 ```
 
-`wave.py` needs the pattern as `out/pat_KIND.npz`; the stored ones are in `media/slabs/`. The start positions of the slabs of shaped particles and of spheres with a sharp surface are in `slabs/data/rsa_16_800.npy`. The programs were written for a GPU. With `CPU=1` they run on small cells with the kernels of `cpuyee.py`.
+`wave.py` needs the pattern as `out/pat_KIND.npz`; the stored ones are in `media/slabs/`. The start positions of the slabs of shaped particles and of spheres with a sharp surface are in `slabs/data/rsa_16_800.npy`. The stealthy positions of the spheres with a sharp surface were made with `python stealthy.py 800 7000` (CPU, 2 h). The programs were written for a GPU. With `CPU=1` they run on small cells with the kernels of `cpuyee.py`.
 
 The slabs of Fig. 4 and the tests of the grid were calculated with TorchFDTD. It does the time steps, the absorbing layers, the source and the monitors. The permittivity on the grid is made by `medium()` of `wave.py` and handed over as a tensor. Arguments: name of the records, pattern in `media/slabs/`, cells per spacing, steps of the height adjustment on a new grid, thickness with polarizations.
 
 ```bash
 python fdtd_run.py ball ball_H800 12 0 800x                                      # 1 h; identical spheres
 python fdtd_run.py ball ball_H800 12 0 400xy                                     # with the field of Fig. 4(a)
-python fdtd_run.py einc einc_H800 12 3 400xy                                     # shaped particles, with the field of Fig. 4(b)
+python fdtd_run.py ball_sh ball_sh_H800 12 0 800x                                # 1.8 h; identical spheres at stealthy positions
+python fdtd_run.py ball_sh ball_sh_H800 12 0 400xy 200x 100x                     # 1 h, with the field of Fig. 4(b)
+python fdtd_run.py einc einc_H800 12 3 400xy                                     # shaped particles, with the field of Fig. 4(c)
 python fdtd_run800.py map; python fdtd_run800.py run                             # shaped particles, 800 spacings; two processes, since the memory is nearly full
 python fdtd_run.py ball ball_H800 12 0 200x 100x; python fdtd_run.py einc einc@12_H200 12 0 200x 100x
 python fdtd_run.py ball ball_H800 16 0 200x 100x; python fdtd_run.py einc einc@12_H200 16 3 200x 100x      # finer grid

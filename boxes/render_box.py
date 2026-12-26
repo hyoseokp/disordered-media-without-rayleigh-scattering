@@ -1,4 +1,4 @@
-"""Data of Fig. 1(a, b): a cube of 5 x 5 x 5 spacings out of the periodic box of 512 particles (stealthy places, ratio 12, 24 cells per spacing), equal spheres or shaped particles, drawn with parallel rays from the stored maps map_192.npz and E_KIND_192.npz of fields.py (in this folder).
+"""Data of Fig. 1(a-c): a cube of 5 x 5 x 5 spacings out of the periodic box of 512 particles (ratio 12, 24 cells per spacing), equal spheres or shaped particles, drawn with parallel rays from the stored maps map_192.npz and E_KIND_192.npz of fields.py (in this folder).
 Colour: static field inside the particles along the applied field, relative to its mean over all particles, averaged over one cell (cells next to the surface left out, their colour taken from the nearest cell inside).
 python render_box.py spheres|tuned OUT.png [PX]"""
 import sys,json,time,numpy as np

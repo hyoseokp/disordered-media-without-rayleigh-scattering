@@ -31,6 +31,7 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 | `slabs/pat_einc@12_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2, heights for 12 cells per spacing (Fig. 4) |
 | `slabs/pat_einc_H800.npz`, `slabs/pat_einc@12_H200.npz` | the same for 9 cells per spacing, and 51,200 particles in a cell of 16 &times; 16 &times; 200 |
 | `slabs/pat_ball_H800.npz` | identical spheres at the positions of the slab of 800 spacings, volume fraction 0.2 |
+| `slabs/pat_ball_sh_H800.npz` | identical spheres at stealthy positions, window 3.1/*a*, same cell, number and volume fraction |
 | `slabs/pat_*.npz` (others) | positions of 204,800 identical spheres with a smooth edge, volume fraction 0.1 |
 | `rods/*.npz` | contours of shaped rods, area fraction 0.35 |
 | `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search in periodic cubes, in units of the edge of the cube, volume fraction 0.1, names KIND_N_window_seed |
@@ -88,7 +89,7 @@ cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from thei
 
 - The static scattering coefficient *F* of the shaped particles in three dimensions is set by the grid. It falls as the cells are made smaller. The stored values are upper limits.
 - The waves in periodic boxes rest on few final states, and *a*/&#8467; is good to a factor of about 1.5. The exponents are fits to two to four wave numbers.
-- There is one slab of each kind with 800 spacings, and one polarization at this thickness. With 12 cells per spacing the scattering of the slab of shaped particles for *ka* below about 0.8 is an upper limit. The transmission of the identical spheres is 0.57 at 800 spacings and *ka* about 1. An extrapolation from 12 and 16 cells gives 0.59.
+- There is one slab of each kind with 800 spacings, and one polarization at this thickness. With 12 cells per spacing the scattering of the slab of shaped particles for *ka* below about 0.8 is an upper limit. The transmission of the identical spheres at random positions is 0.57 at 800 spacings and *ka* about 1. An extrapolation from 12 and 16 cells gives 0.59.
 - The identical spheres in the slabs with volume fraction 0.1 have a smooth edge of width 0.12*a*. Their numbers do not hold for spheres with a sharp surface.
 - The fields are equal only in the static limit. Above *k* = *K*/2, where *K* is the window of the volume, nothing is guaranteed.
 
@@ -128,14 +129,16 @@ For questions, please open an issue.
   year   = {2026},
   doi    = {10.5281/zenodo.25613491},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
-  note   = {Version 1.1.0}
+  note   = {Version 1.2.0}
 }
 ```
 
 ## Changes
 
+**1.2.0** Identical spheres at stealthy positions were added to the slabs of Fig. 4 (transmission 0.76 at 800 spacings and *ka* about 1) and identical spheres at random positions to the pictures of Fig. 1, with the pattern, the records and the programs.
+
 **1.1.0** The slabs of Fig. 4 were calculated again with TorchFDTD, with 12 instead of 9 cells per spacing and the full permittivity tensor at the surfaces of the identical spheres. Version 1.0.0 used only its diagonal components for these spheres, which gave too much scattering (transmission 0.41 instead of 0.57 at 800 spacings). The old records of the spheres were removed. `spheres_sharp/mp.py` was corrected for permittivities below 1.
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE), the particle shapes and the data are under [CC BY 4.0](LICENSE-DATA.md). Neither license covers the figures of the article: the pictures in `docs/images/` (parts of Figs. 1, 3 and 4), `box_spheres.png` and `box_shaped.png` in `data/figures/` (parts of Fig. 1), and the figures that the scripts write.
+The code is under the [MIT License](LICENSE), the particle shapes and the data are under [CC BY 4.0](LICENSE-DATA.md). Neither license covers the figures of the article: the pictures in `docs/images/` (parts of Figs. 1, 3 and 4), `box_random.png`, `box_spheres.png` and `box_shaped.png` in `data/figures/` (parts of Fig. 1), and the figures that the scripts write.

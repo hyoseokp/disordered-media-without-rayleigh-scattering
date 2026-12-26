@@ -90,8 +90,8 @@ def slabs():
         t=f'{n:32s}'
         for r in (12.,4.):T,R,S=rec(k,r,'soft',800.,pols=(0,));t+=f' | eps_p {r:g}: transmitted {b(T,.39,.47).mean():.4f} scattered {b(S,.39,.47).mean():.1e}'
         print(t)
-    print('random positions, sharp surfaces, f = 0.2, eps_p 12, TorchFDTD (Fig. 4)')
-    for k,n in (('ball','identical spheres'),('einc','shaped')):T,R,S=rect(k,800.);print(f'{n:32s} | transmitted {b(T,.39,.47).mean():.4f} scattered {b(S,.39,.47).mean():.1e}')
+    print('sharp surfaces, f = 0.2, eps_p 12, TorchFDTD (Fig. 4)')
+    for k,n in (('ball','spheres, random'),('ball_sh','spheres, stealthy, 3.1/a'),('einc','shaped, random')):T,R,S=rect(k,800.);print(f'{n:32s} | transmitted {b(T,.39,.47).mean():.4f} scattered {b(S,.39,.47).mean():.1e}')
     print('transmission with other grids (cells per spacing, thickness)')
     for k,m,H in (('ball',12,200.),('ball',16,200.),('ball',12,300.),('ball',16,300.),('einc',12,200.),('einc',16,200.),('rsa',9,200.),('rsa',12,200.),('rsa',16,200.)):print(f'{k:5s} {m:3d} {H:4.0f}  {b(rect(k,H,m)[0],.39,.47).mean():.4f}')
 def slabs96():

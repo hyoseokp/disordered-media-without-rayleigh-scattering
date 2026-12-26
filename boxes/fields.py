@@ -1,4 +1,4 @@
-"""Static inner fields of the stored medium 512_shu35_0 on the CPU: rebuild from the stored places and heights, check F, keep the field in the particles.
+"""Static inner fields of a stored medium of 512 particles (MEDIUM=rsa_0 in the environment: random positions; default shu35_0, stealthy) on the CPU: rebuild from the stored places and heights, check F, keep the field in the particles.
 python fields.py build n          indicator maps of the shaped particles (obstacle problem with the stored heights) and of the equal spheres
 python fields.py field n KIND DIRS   static solution at ratio 12, applied field along DIRS (012 = all three, needed for F); KIND tuned (shaped particles) | spheres"""
 import os;os.environ['CPU']='1'
@@ -6,7 +6,7 @@ import sys,time,numpy as np,torch
 torch.set_num_threads(4)
 from exact import obst,solve,StatA,half,F64,pi
 from sph import epsmap
-O='../media/boxes/';t0=time.time();n=int(sys.argv[2]);z=np.load(O+f'512_shu35_0_n{n}_M14.npz');x=torch.as_tensor(z['x']);h=torch.as_tensor(z['h']);N=len(x);L=N**(1/3);th=float(z['th']);M=int(z['M'])
+O='../media/boxes/';t0=time.time();n=int(sys.argv[2]);z=np.load(O+f'512_{os.environ.get("MEDIUM","shu35_0")}_n{n}_M14.npz');x=torch.as_tensor(z['x']);h=torch.as_tensor(z['h']);N=len(x);L=N**(1/3);th=float(z['th']);M=int(z['M'])
 if sys.argv[1]=='build':
     u=None
     if n%2==0:                                                  # start from the solution on half the grid (same heights), interpolated

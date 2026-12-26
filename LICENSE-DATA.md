@@ -5,5 +5,5 @@ under the Creative Commons Attribution 4.0 International License (CC BY 4.0, htt
 
 The code is under the MIT License, see `LICENSE`.
 
-The figures of the article and of its Supplemental Material, which the scripts in `figures/` write, the two pictures `box_spheres.png` and `box_shaped.png` in `data/figures/`, which are parts of Fig. 1, and the pictures in `docs/images/` are covered by neither license.
+The figures of the article and of its Supplemental Material, which the scripts in `figures/` write, the pictures `box_random.png`, `box_spheres.png` and `box_shaped.png` in `data/figures/`, which are parts of Fig. 1, and the pictures in `docs/images/` are covered by neither license.
 Copyright (c) 2026 Hyoseok Park. Please ask before you reuse them.

@@ -1,8 +1,9 @@
 # Disordered media without Rayleigh scattering
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25613491.svg)](https://doi.org/10.5281/zenodo.25613491)
+[![Data and code](https://img.shields.io/badge/data%20and%20code-10.5281%2Fzenodo.25613491-1f4fd8)](https://doi.org/10.5281/zenodo.25613491)
+[![Preprint](https://img.shields.io/badge/preprint-10.5281%2Fzenodo.25638365-d81f2a)](https://doi.org/10.5281/zenodo.25638365)
 
-Particle shapes, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea (manuscript, December 2026, not yet published).
+Particle shapes, code and data for the article of this title by Hyoseok Park, Department of Physics, Chungnam National University, Daejeon, Republic of Korea. The article is available as a [preprint](https://doi.org/10.5281/zenodo.25638365) (December 2026, not peer reviewed).
 
 In a disordered medium of small identical spheres the scattered power rises as the fourth power of the frequency at long wavelengths (Rayleigh scattering). Placing the spheres at stealthy hyperuniform positions does not remove this term, because each of them has other neighbors and therefore another local field. The particles in this repository have shapes for which a static field is uniform inside each particle and the same in all of them. With equal heights of the paraboloids described below, or with heights adjusted to make the filled volume stealthy, the fourth-power term vanishes, also at random positions. The scattering that is left grows roughly as the eighth power of the frequency in three dimensions and as the seventh in two. This repository holds such media in two and three dimensions, the programs that make them, and the calculations of the light in them.
 
@@ -12,13 +13,13 @@ All results are numerical. No sample has been made. In three dimensions absorpti
 
 Construction of the shapes, shown in two dimensions for random positions. A membrane rests on equal paraboloids, one at each particle position. The regions of contact are the particles.
 
-![Field inside identical spheres and inside shaped particles](docs/images/fields.png)
+![Field inside identical spheres at random and stealthy positions and inside shaped particles](docs/images/fields.png)
 
-Deviation of the static field from its mean, for identical spheres and for shaped particles at the same stealthy positions (permittivity 12, volume fraction 0.2, cube of edge 5*a* cut out of a periodic box), and the ratio of the spacing *a* to the mean free path &#8467; against the wave number *k* of light in the two media and in spheres at random positions.
+Deviation of the static field from its mean, (a) for identical spheres at random positions, (b) for identical spheres at stealthy positions and (c) for shaped particles at the positions of (b) (permittivity 12, volume fraction 0.2, cube of edge 5*a* cut out of a periodic box). (d) Ratio of the spacing *a* to the mean free path &#8467; against the wave number *k* of light in the three media.
 
-![Wave in a slab of spheres and in a slab of shaped particles](docs/images/slabs.png)
+![Waves in slabs of spheres and of shaped particles, transmission and scattered fraction](docs/images/slabs.png)
 
-A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): identical spheres at random positions and shaped particles at the same positions.
+A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): (a) identical spheres at random positions, (b) identical spheres at stealthy positions and (c) shaped particles at the positions of (a). (d) Power transmitted without deflection against the thickness. At 800 spacings and *ka* about 1 it is 57 %, 76 % and 99.9 %. (e) Fraction of the power scattered by slabs of 800 spacings.
 
 ## The media
 
@@ -116,11 +117,12 @@ For questions, please open an issue.
 ## Citation
 
 ```bibtex
-@unpublished{Park2026Rayleigh,
+@misc{Park2026Rayleigh,
   author = {Park, Hyoseok},
   title  = {Disordered media without {Rayleigh} scattering},
   year   = {2026},
-  note   = {Manuscript}
+  doi    = {10.5281/zenodo.25638365},
+  note   = {Preprint, Zenodo}
 }
 
 @misc{Park2026RayleighData,

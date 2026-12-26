@@ -12,10 +12,11 @@ date-released: 2026-12-26
 repository-code: https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering
 license: MIT
 references:
-  - type: unpublished
+  - type: article
     title: "Disordered media without Rayleigh scattering"
     authors:
       - family-names: Park
         given-names: Hyoseok
     year: 2026
-    notes: Manuscript
+    doi: 10.5281/zenodo.25638365
+    notes: Preprint, not peer reviewed

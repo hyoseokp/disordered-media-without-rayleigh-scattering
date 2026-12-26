@@ -19,7 +19,7 @@ Deviation of the static field from its mean, (a) for identical spheres at random
 
 ![Waves in slabs of spheres and of shaped particles, transmission and scattered fraction](docs/images/slabs.png)
 
-A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): (a) identical spheres at random positions, (b) identical spheres at stealthy positions and (c) shaped particles at the positions of (a). (d) Power transmitted without deflection against the thickness. At 800 spacings and *ka* about 1 it is 57 %, 76 % and 99.9 %. (e) Fraction of the power scattered by slabs of 800 spacings.
+A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): (a) identical spheres at random positions, (b) identical spheres at stealthy positions and (c) shaped particles at the positions of (a). (d) Power transmitted without deflection against the thickness. At 800 spacings and *ka* about 1 it is 57 %, 76 % and 99.9 %. The shaped particles transmit more than 99 % at all calculated wavelengths from 5.8*a* to 26*a* in the host (`figures/figS2.py`). (e) Fraction of the power scattered by slabs of 800 spacings.
 
 ## The media
 
@@ -79,7 +79,7 @@ This is enough for the figures and tables. The programs for the media and waves 
 ## Quick checks
 
 ```bash
-python figures/fig2.py                    # any of fig1 to fig5 and figS1, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
+python figures/fig2.py                    # any of fig1 to fig5, figS1 and figS2, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
 python tables.py                          # numbers of Tables S2 to S14
 cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from their positions: static F and a wave, half a minute
 ```
@@ -131,11 +131,13 @@ For questions, please open an issue.
   year   = {2026},
   doi    = {10.5281/zenodo.25613491},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
-  note   = {Version 1.2.0}
+  note   = {Version 1.2.1}
 }
 ```
 
 ## Changes
+
+**1.2.1** Program for the new Fig. S2, the transmission of the slabs of 800 spacings against the wavelength. The data are unchanged.
 
 **1.2.0** Identical spheres at stealthy positions were added to the slabs of Fig. 4 (transmission 0.76 at 800 spacings and *ka* about 1) and identical spheres at random positions to the pictures of Fig. 1, with the pattern, the records and the programs.
 

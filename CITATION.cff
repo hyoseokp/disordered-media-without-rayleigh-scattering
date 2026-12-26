@@ -6,9 +6,9 @@ authors:
   - family-names: Park
     given-names: Hyoseok
     affiliation: Department of Physics, Chungnam National University
-version: 1.2.0
+version: 1.2.1
 doi: 10.5281/zenodo.25613491
-date-released: 2026-12-26
+date-released: 2026-12-27
 repository-code: https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering
 license: MIT
 references:

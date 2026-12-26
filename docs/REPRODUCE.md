@@ -12,6 +12,7 @@ The commands of the first section are run from the root of the repository, all o
 | Fig. 4 | `python figures/fig4.py` | `data/slabs/slabs_torchfdtd.jsonl`, `cut_*_H400.npz` |
 | Fig. 5 | `python figures/fig5.py` | `media/rods/f1265_0.npz`, `data/rods/multiple_scattering.jsonl` |
 | Fig. S1 | `python figures/figS1.py` | `data/spheres_sharp/`, `data/search/`, `data/slabs/slabs_800.jsonl` |
+| Fig. S2 | `python figures/figS2.py` | `data/slabs/slabs_torchfdtd.jsonl` |
 | Table S2, small wave vectors, rods | `python tables.py bloch` | `data/rods/bloch.jsonl` |
 | Table S3, polarization | `python tables.py polarization` | `data/polarization/` |
 | Table S4, shapes | `python tables.py shapes` | `media/boxes/` |

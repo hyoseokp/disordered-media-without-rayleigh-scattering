@@ -84,7 +84,7 @@ def smooth():
     st=[F(f'm13_r{r}_p100_w120_s{s}','stealthy') for r in (12,4) for s in range(4)]
     for r in (4,12):out(f'solved for {r}',np.exp(np.log(st).mean(0)-np.mean([np.log(F(f'm13_r{r}_p100_w120_s{s}','silent')) for s in range(4)],0)))
 def slabs():
-    """Table S10: slabs of 800 spacings, soft faces, mean over ka = 0.92 to 1.10"""
+    """Table S11: slabs of 800 spacings, soft faces, mean over ka = 0.92 to 1.10"""
     from slabs_data import rec,rect,b
     for k,n in (('rsa','random, smooth edge'),('sh20','stealthy, 4.1/a, smooth edge'),('sh35','stealthy, 5.0/a, smooth edge'),('rule','dipole rule, smooth edge'),('relax','solved for 12, smooth edge')):
         t=f'{n:32s}'
@@ -94,8 +94,15 @@ def slabs():
     for k,n in (('ball','spheres, random'),('ball_sh','spheres, stealthy, 3.1/a'),('einc','shaped, random')):T,R,S=rect(k,800.);print(f'{n:32s} | transmitted {b(T,.39,.47).mean():.4f} scattered {b(S,.39,.47).mean():.1e}')
     print('transmission with other grids (cells per spacing, thickness)')
     for k,m,H in (('ball',12,200.),('ball',16,200.),('ball',12,300.),('ball',16,300.),('einc',12,200.),('einc',16,200.),('rsa',9,200.),('rsa',12,200.),('rsa',16,200.)):print(f'{k:5s} {m:3d} {H:4.0f}  {b(rect(k,H,m)[0],.39,.47).mean():.4f}')
+def balance():
+    """Table S9: power in all diffraction orders minus incident power for the slabs of Fig. 5: smallest and largest value and median of the magnitude"""
+    from slabs_data import T4,k
+    for kd in ('ball','ball_sh','einc'):
+        q=T4[kd,12,800.,0];l=2*np.pi*q['eo']**.5/k;T=np.array(q['T']);b=sum(np.array(q[n]) for n in ('T','R','fwd','bwd'))-1
+        print(kd,'largest T %.5f, T > 1 at'%T.max(),(T>1).sum(),'wave numbers')
+        for n,m in (('.92<ka<1.10',(k>.92)&(k<1.1)),('lambda>=7.3a',l>7.25),('lambda>=5.7a',l>5.65),('all',l>0)):print('   %-13s %8.1e %8.1e %8.1e'%(n,b[m].min(),b[m].max(),np.median(abs(b[m]))))
 def decay():
-    """Table S9: decay rate of the transmission of Fig. 4(d) with thickness (units of 1/a) and static law k^4 F/6 pi with F of the same positions (9 cells per spacing)"""
+    """Table S10: decay rate of the transmission of Fig. 4(d) with thickness (units of 1/a) and static law k^4 F/6 pi with F of the same positions (9 cells per spacing)"""
     from slabs_data import T4,k,near,share
     H=np.array([100.,200.,400.,800.]);print('ka     random: slabs, law      stealthy: slabs, law')
     for lo,hi in ((.41,.556),(.58,.785),(.82,.878),(.92,1.10)):
@@ -110,7 +117,7 @@ def slabs96():
         for m in ('spheres','uniform'):v=[q for q in R if q['ratio']==r and q['medium']==m];x=np.array(v[0]['k_over_KC']);y=np.mean([q['scattered'] for q in v],0);s[m]=np.array([y[(x>=a)&(x<=b)].mean() for a,b in I])
         print(f'{r:<6g}',' '.join('%14.3g'%v for v in s['spheres']/s['uniform']))
 def errors():
-    """Table S11: shaped particles with random errors; 1/l of identical spheres without errors divided by that of the shaped particles, k = 0.4 K, K = 3.312/a"""
+    """Table S12: shaped particles with random errors; 1/l of identical spheres without errors divided by that of the shaped particles, k = 0.4 K, K = 3.312/a"""
     W=collections.defaultdict(list);k=.4*3.312
     for l in open(DATA+'boxes/errors.txt'):
         m=re.match(r'draw \d v=(\S+) u=(\S+) r=(\d+): static',l);c=(int(m[3]),float(m[1]),float(m[2])) if m else c if not l.startswith('../') else None;m=re.match(r'\s+wave k/KW=0.4: 1/\(kl\) (\S+)',l)
@@ -118,11 +125,11 @@ def errors():
     ref={4:3.360e-05,12:k**3*1.136e-3/6/np.pi}      # identical spheres at the same places: wave solver (eps_p = 4), static law with F = 1.136e-3 of the same box (12)
     for v,u in ((0,0),(.003,0),(.01,0),(0,.01),(.01,.01)):print(f'size {100*v:g} %, displacement {u:g} a',' '.join(f'| eps_p {r}: %.2g'%(ref[r]/np.mean(W[r,v,u])) for r in (4,12)))
 def rods():
-    """Table S12: power sent to the side by the rods of Fig. 6, relative to the incident power"""
+    """Table S13: power sent to the side by the rods of Fig. 6, relative to the incident power"""
     from rods_data import cur
     a,b,c=cur('thin'),cur('thinc'),cur('thinrc');print('GHz    shaped  circular, same positions  circular, random (%d rods)'%c[1.][2])
     for k in sorted(a):
         if .95<k<1.65:print('%-5.1f %8.1e %15.1e %22.1e'%(a[k][1],a[k][0],b[k][0],c[k][0]))
-ALL=[bloch,polarization,shapes,static,cells,waves,powers,search,sharp,smooth,slabs,decay,slabs96,errors,rods]
+ALL=[bloch,polarization,shapes,static,cells,waves,powers,search,sharp,smooth,slabs,balance,decay,slabs96,errors,rods]
 for f in ALL:
     if len(sys.argv)<2 or f.__name__ in sys.argv[1:]:print('\n'+f.__name__+' - '+f.__doc__);f()

@@ -28,7 +28,7 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 | files in [`media/`](media) | what |
 |---|---|
 | `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), in units of *a*, edge of the cube N<sup>1/3</sup> |
-| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S11), volume fraction 0.2 |
+| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S12), volume fraction 0.2 |
 | `slabs/pat_einc@12_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2, heights for 12 cells per spacing (Fig. 4) |
 | `slabs/pat_einc_H800.npz`, `slabs/pat_einc@12_H200.npz` | the same for 9 cells per spacing, and 51,200 particles in a cell of 16 &times; 16 &times; 200 |
 | `slabs/pat_ball_H800.npz` | identical spheres at the positions of the slab of 800 spacings, volume fraction 0.2 |
@@ -80,7 +80,7 @@ This is enough for the figures and tables. The programs for the media and waves 
 
 ```bash
 python figures/fig2.py                    # any of fig1 to fig6 and figS1, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
-python tables.py                          # numbers of Tables S2 to S12
+python tables.py                          # numbers of Tables S2 to S13
 cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from their positions: static F and a wave, half a minute
 ```
 
@@ -131,11 +131,13 @@ For questions, please open an issue.
   year   = {2026},
   doi    = {10.5281/zenodo.25613491},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
-  note   = {Version 1.2.2}
+  note   = {Version 1.2.3}
 }
 ```
 
 ## Changes
+
+**1.2.3** Inset of Fig. 5 with 1 &minus; *T* on a logarithmic axis. New `tables.py balance` for the energy balance of the slabs of Fig. 5 (Table S9); the numbers of the later tables move by one. The data are unchanged.
 
 **1.2.2** The transmission of the slabs of 800 spacings against the wavelength is Fig. 5 of the article now and shows every calculated point. Correction: version 1.2.1 (`figS2.py`) converted wave numbers to wavelengths in the host with one permittivity, 1.627, for all three slabs. The script uses that of each slab now (1.600 and 1.627 for spheres at random and stealthy positions, 1.568 for shaped particles). The shaped particles transmit more than 99 % from 5.7*a* to 25.7*a* (before: 5.8*a* to 26*a*) and more than 99.9 % from 7.3*a* (before: 7.5*a*). New `tables.py decay`. Figure and table numbers follow the new version of the article. The data are unchanged.
 

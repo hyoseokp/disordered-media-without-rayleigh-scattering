@@ -21,15 +21,16 @@ The commands of the first section are run from the root of the repository, all o
 | searches (not in the article) | `python tables.py search` | `data/search/` |
 | Table S8, sharp spheres | `python tables.py sharp` | `data/spheres_sharp/` |
 | smooth edge (not in the article) | `python tables.py smooth` | `data/spheres_smooth/` |
-| Table S9, decay of the transmission in the slabs | `python tables.py decay` | `data/slabs/slabs_torchfdtd.jsonl` |
-| Table S10, slabs of 800 spacings, and other grids | `python tables.py slabs` | `data/slabs/slabs_800.jsonl`, `slabs_torchfdtd.jsonl` |
+| Table S9, energy balance of the slabs of Fig. 5 | `python tables.py balance` | `data/slabs/slabs_torchfdtd.jsonl` |
+| Table S10, decay of the transmission in the slabs | `python tables.py decay` | `data/slabs/slabs_torchfdtd.jsonl` |
+| Table S11, slabs of 800 spacings, and other grids | `python tables.py slabs` | `data/slabs/slabs_800.jsonl`, `slabs_torchfdtd.jsonl` |
 | slabs of 96 spacings (text) | `python tables.py slabs96` | `data/slabs/slabs_96.jsonl` |
-| Table S11, errors | `python tables.py errors` | `data/boxes/errors.txt` |
-| Table S12, rods | `python tables.py rods` | `data/rods/multiple_scattering.jsonl` |
+| Table S12, errors | `python tables.py errors` | `data/boxes/errors.txt` |
+| Table S13, rods | `python tables.py rods` | `data/rods/multiple_scattering.jsonl` |
 
-The figures are written to `figures/`. The font is Times New Roman. Without it matplotlib takes another one and the figures look slightly different. Table S1 is a list of the patterns and has no script. For Table S11 the values of the identical spheres are written in the script: the wave solution at permittivity 4 and the static law at 12. `tables.py polarization` prints all grids and box sizes. The main result is that with 1000 spheres and a grid of 192.
+The figures are written to `figures/`. The font is Times New Roman. Without it matplotlib takes another one and the figures look slightly different. Table S1 is a list of the patterns and has no script. For Table S12 the values of the identical spheres are written in the script: the wave solution at permittivity 4 and the static law at 12. `tables.py polarization` prints all grids and box sizes. The main result is that with 1000 spheres and a grid of 192.
 
-The records are text files with one JSON object per line. The most important keys are `ratio` (permittivity of the particles), `F` (static scattering coefficient, 1/&#8467; = *k*&#8308;*F*/6&pi;), `eps` (effective permittivity), `k` (wave number in the medium), `inv_kl` (1/(*k*&#8467;)), `n` (grid points per edge), `res` (residual of the solver), and for slabs `T`, `R`, `fwd`, `bwd` (transmitted, reflected, and scattered power in front of and behind the slab, relative to the incident power). In `slabs_800.jsonl` and `slabs_torchfdtd.jsonl` `k` is given in units of `K2` = 2.3509/*a*, and `m` is the number of cells per spacing (9 in `slabs_800.jsonl` if not given). In `data/rods/multiple_scattering.jsonl` `T`, `R`, `loss`, `absorb` and `side` (share scattered to the side) hold three values for beams centered at `y0` = &minus;9, 0 and 9 *a*. Fig. 6 and Table S12 use the mean. The runs in `time_domain.jsonl` have one beam at `y0` = 0 and no absorption, with `n` = 24, 36 and 48 cells per spacing. They have to be compared with the second of the three values (`tan` = 1e-4, no taper), not with the mean: `side` then agrees within 2% for `n` = 48. In `data/boxes/` the medium `equal_heights` has equal inner fields but no adjusted volume.
+The records are text files with one JSON object per line. The most important keys are `ratio` (permittivity of the particles), `F` (static scattering coefficient, 1/&#8467; = *k*&#8308;*F*/6&pi;), `eps` (effective permittivity), `k` (wave number in the medium), `inv_kl` (1/(*k*&#8467;)), `n` (grid points per edge), `res` (residual of the solver), and for slabs `T`, `R`, `fwd`, `bwd` (transmitted, reflected, and scattered power in front of and behind the slab, relative to the incident power). In `slabs_800.jsonl` and `slabs_torchfdtd.jsonl` `k` is given in units of `K2` = 2.3509/*a*, and `m` is the number of cells per spacing (9 in `slabs_800.jsonl` if not given). In `data/rods/multiple_scattering.jsonl` `T`, `R`, `loss`, `absorb` and `side` (share scattered to the side) hold three values for beams centered at `y0` = &minus;9, 0 and 9 *a*. Fig. 6 and Table S13 use the mean. The runs in `time_domain.jsonl` have one beam at `y0` = 0 and no absorption, with `n` = 24, 36 and 48 cells per spacing. They have to be compared with the second of the three values (`tan` = 1e-4, no taper), not with the mean: `side` then agrees within 2% for `n` = 48. In `data/boxes/` the medium `equal_heights` has equal inner fields but no adjusted volume.
 
 ## Requirements of the programs
 
@@ -53,7 +54,7 @@ for p in rsa_0 shu35_0; do
 
 The program adjusts the heights, stores the medium in `out/` and appends the results to the first argument.
 
-Errors of size and position (Table S11): `python errors.py $B/216_0.35_0.83_0_n96_M9.npz .003/0,.01/0,0/.01,.01/.01 4,12 .2,.4 3`.
+Errors of size and position (Table S12): `python errors.py $B/216_0.35_0.83_0_n96_M9.npz .003/0,.01/0,0/.01,.01/.01 4,12 .2,.4 3`.
 
 Pictures of Fig. 1(b, c), on the CPU with about 15 GB of memory: `python fields.py build 192`, `python fields.py field 192 spheres 2`, `python fields.py field 192 tuned 2`, then `python render_box.py spheres box_spheres.png 2000` and the same with `tuned` (picture `box_shaped.png`). Fig. 1(a): the same with `MEDIUM=rsa_0` in the environment for `fields.py`, kind `spheres`, picture `box_random.png`. The maps and fields of the two media have the same file names.
 

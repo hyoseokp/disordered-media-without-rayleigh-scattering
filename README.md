@@ -19,7 +19,7 @@ Deviation of the static field from its mean, (a) for identical spheres at random
 
 ![Waves in slabs of spheres and of shaped particles, transmission and scattered fraction](docs/images/slabs.png)
 
-A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): (a) identical spheres at random positions, (b) identical spheres at stealthy positions and (c) shaped particles at the positions of (a). (d) Power transmitted without deflection against the thickness. At 800 spacings and *ka* about 1 it is 57 %, 76 % and 99.9 %. The shaped particles transmit more than 99 % at all calculated wavelengths from 5.8*a* to 26*a* in the host (`figures/figS2.py`). (e) Fraction of the power scattered by slabs of 800 spacings.
+A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): (a) identical spheres at random positions, (b) identical spheres at stealthy positions and (c) shaped particles at the positions of (a). (d) Power transmitted without deflection against the thickness. At 800 spacings and *ka* about 1 it is 57 %, 76 % and 99.9 %. The shaped particles transmit more than 99 % at all calculated wavelengths from 5.7*a* to 25.7*a* in the host (Fig. 5, `figures/fig5.py`). (e) Fraction of the power scattered by slabs of 800 spacings.
 
 ## The media
 
@@ -28,7 +28,7 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 | files in [`media/`](media) | what |
 |---|---|
 | `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), in units of *a*, edge of the cube N<sup>1/3</sup> |
-| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S13), volume fraction 0.2 |
+| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S11), volume fraction 0.2 |
 | `slabs/pat_einc@12_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2, heights for 12 cells per spacing (Fig. 4) |
 | `slabs/pat_einc_H800.npz`, `slabs/pat_einc@12_H200.npz` | the same for 9 cells per spacing, and 51,200 particles in a cell of 16 &times; 16 &times; 200 |
 | `slabs/pat_ball_H800.npz` | identical spheres at the positions of the slab of 800 spacings, volume fraction 0.2 |
@@ -62,7 +62,7 @@ t = 2*np.pi*np.arange(96)/96
 contours = z['x'][:, None] + z['r']*np.exp(1j*t)      # (1265, 96), in units of a
 ```
 
-`f1265_0` is the sample of Fig. 5 and `f4000_0` one of the same kind that is three times as thick. The faces are part of the calculation of both. A piece cut out of a larger medium scatters more. `r4000_0`, `r500_1` (random positions) and `s500_0` (stealthy positions) fill a periodic square of edge `L`. In a sample with a spacing of 4.5 mm `f1265_0` has a smallest gap of 0.46 mm and a smallest radius of curvature of 0.27 mm.
+`f1265_0` is the sample of Fig. 6 and `f4000_0` one of the same kind that is three times as thick. The faces are part of the calculation of both. A piece cut out of a larger medium scatters more. `r4000_0`, `r500_1` (random positions) and `s500_0` (stealthy positions) fill a periodic square of edge `L`. In a sample with a spacing of 4.5 mm `f1265_0` has a smallest gap of 0.46 mm and a smallest radius of curvature of 0.27 mm.
 
 ## Installation
 
@@ -79,8 +79,8 @@ This is enough for the figures and tables. The programs for the media and waves 
 ## Quick checks
 
 ```bash
-python figures/fig2.py                    # any of fig1 to fig5, figS1 and figS2, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
-python tables.py                          # numbers of Tables S2 to S14
+python figures/fig2.py                    # any of fig1 to fig6 and figS1, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
+python tables.py                          # numbers of Tables S2 to S12
 cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from their positions: static F and a wave, half a minute
 ```
 
@@ -131,13 +131,15 @@ For questions, please open an issue.
   year   = {2026},
   doi    = {10.5281/zenodo.25613491},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
-  note   = {Version 1.2.1}
+  note   = {Version 1.2.2}
 }
 ```
 
 ## Changes
 
-**1.2.1** Program for the new Fig. S2, the transmission of the slabs of 800 spacings against the wavelength. The data are unchanged.
+**1.2.2** The transmission of the slabs of 800 spacings against the wavelength is Fig. 5 of the article now and shows every calculated point. Correction: version 1.2.1 (`figS2.py`) converted wave numbers to wavelengths in the host with one permittivity, 1.627, for all three slabs. The script uses that of each slab now (1.600 and 1.627 for spheres at random and stealthy positions, 1.568 for shaped particles). The shaped particles transmit more than 99 % from 5.7*a* to 25.7*a* (before: 5.8*a* to 26*a*) and more than 99.9 % from 7.3*a* (before: 7.5*a*). New `tables.py decay`. Figure and table numbers follow the new version of the article. The data are unchanged.
+
+**1.2.1** Program for a new figure (then Fig. S2), the transmission of the slabs of 800 spacings against the wavelength. The data are unchanged.
 
 **1.2.0** Identical spheres at stealthy positions were added to the slabs of Fig. 4 (transmission 0.76 at 800 spacings and *ka* about 1) and identical spheres at random positions to the pictures of Fig. 1, with the pattern, the records and the programs.
 

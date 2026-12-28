@@ -16,7 +16,7 @@ for l in open(DATA+'spheres_sharp/fig2a.jsonl'):
     if d['order']==4:M.setdefault((d['pattern'].split('_')[0],round(d['ratio'],4)),{})[d['pattern']]=d['F']
 for p,col,z in (('rsa',GR,2),('shu35',B,4)):
     r=np.array(sorted(q[1] for q in M if q[0]==p));assert len(r)==9 and all(len(M[p,q])==2 for q in r);a.plot(r,[gm(list(M[p,q].values())) for q in r],'o',color=col,ms=4.2,mew=0,zorder=z)
-for p,mf in (('shu35',O),('rsa','white')):r,F=st(p,'tuned',24);assert len(r)==9;a.plot(r,F,'o',color=O,mfc=mf,ms=4.2 if mf==O else 5.4,mew=0 if mf==O else .8,zorder=5 if mf==O else 4);print(p,['%.1e'%v for v in F])
+for p,mf in (('shu35',O),('rsa','white')):r,F=st(p,'tuned',24);assert len(r)==9;a.plot(r,F,'o' if mf==O else 's',color=O if mf==O else G,mfc=mf,ms=3.4 if mf==O else 6,mew=0 if mf==O else 1,zorder=5 if mf==O else 4);print(p,['%.1e'%v for v in F])
 a.text(5.5,3.4e-2,'Spheres, random',color=GR,ha='center',va='bottom');a.text(18,5e-5,'Spheres, stealthy',color=B,ha='center',va='center')
-a.plot([.085],[1.1e-9],'o',color=O,mfc='white',ms=5.4,mew=.8);a.text(.105,1.1e-9,'Shaped, random',color=O,va='center');a.plot([.085],[2.2e-10],'o',color=O,ms=4.2,mew=0);a.text(.105,2.2e-10,'Shaped, stealthy',color=O,va='center')
+a.plot([.085],[1.1e-9],'s',color=G,mfc='white',ms=6,mew=1);a.text(.105,1.1e-9,'Shaped, random',color=G,va='center');a.plot([.085],[2.2e-10],'o',color=O,ms=3.4,mew=0);a.text(.105,2.2e-10,'Shaped, stealthy',color=O,va='center')
 fig.savefig(HERE+'fig2.pdf');fig.savefig(HERE+'fig2.png',dpi=600)

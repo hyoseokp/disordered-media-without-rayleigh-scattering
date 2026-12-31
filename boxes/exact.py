@@ -1,7 +1,7 @@
 """Particles whose inner field is uniform and the same in all of them (obstacle problem of Liu, James and Leo), at given places, tuned so that the indicator is stealthy: static response at many permittivity ratios and all-order waves, against equal spheres at the same places.
 python exact.py OUT.jsonl PLACES.npy n M FILL STATIC_RATIOS WAVE_RATIOS K/KW,.. [NDIR]        M: window |n|^2 <= M, KW = first wave number outside
 python exact.py check NAME       short test against stored numbers (NAME is only printed)
-The folder out/ has to exist. CPU=1 in the environment: without a GPU."""
+The folder out/ has to exist. CPU=1 in the environment: without a GPU. ONLY=spheres (or tuned, equal_heights): waves for this medium only. STATIC_RATIOS -: no static solution."""
 import sys,os,json,time
 import numpy as np,torch
 from scipy.spatial import cKDTree
@@ -79,5 +79,5 @@ if __name__=='__main__':
     for r in rw:
         for k in ks:
             o={}
-            for a,m in D.items():w=wave(m,r,L,th,k*KW,nd,.3 if r>8 else 0.);o[a]=w;S(kind='wave',medium=a,ratio=r,k_over_KW=k,**w)
+            for a,m in ((a,m) for a,m in D.items() if a in os.environ.get('ONLY',a)):w=wave(m,r,L,th,k*KW,nd,.3 if r>8 else 0.);o[a]=w;S(kind='wave',medium=a,ratio=r,k_over_KW=k,**w)
             print(f'WAVE {tag} r={r:g} k/KW={k:g} 1/(kl)',' '.join(f"{a} {w['inv_kl'] or 0:.3e}({w['res']:.0e})" for a,w in o.items()),f'{time.time()-t0:.0f}s',flush=True)

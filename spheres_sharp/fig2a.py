@@ -1,5 +1,5 @@
-"""F of the equal spheres of Fig. 2(a) (volume fraction .2, sharp surfaces, 512 particles, the stored patterns of the static calculation) without a grid: multipoles up to ORDER.
-python fig2a.py PATTERN ORDER r1,r2,..   -> one line per ratio appended to fig2a.jsonl (PATTERN rsa_0 | rsa_1 | shu35_0 | shu35_1; printed beside it: the same F from the grid, cells per spacing:F(eps))"""
+"""F of the equal spheres of Fig. 2 (volume fraction .2, sharp surfaces, 512 particles, the stored patterns of the static calculation) without a grid: multipoles up to ORDER.
+python fig2a.py PATTERN ORDER r1,r2,..   -> one line per ratio appended to fig2a.jsonl (PATTERN rsa_0 | rsa_1 | sh83_0 | sh83_1; printed beside it: the same F from the grid, cells per spacing:F(eps))"""
 import sys,time,json,numpy as np,torch
 torch.set_num_threads(4)
 from mp import Sphere

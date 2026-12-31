@@ -8,7 +8,7 @@ def rec(kind,ratio,face,H,err=(0.,0.),pols=(0,1)):
     v=[D[kind,ratio,face,H,p,err] for p in pols if (kind,ratio,face,H,p,err) in D];a=lambda n:np.mean([np.array(c[n]) for c in v],0);T,Rr=a('T'),a('R');s=a('fwd')+a('bwd');l=1-T-Rr;return T,Rr,np.where(s<.02,s,np.maximum(s,l))
 T4={(r['kind'],r['m'],r['H'],r['pol']):r for r in map(json.loads,open(os.path.dirname(os.path.abspath(__file__))+'/../data/slabs/slabs_torchfdtd.jsonl'))}
 def rect(kind,H,m=12,pol=0):
-    """the same shares for the slabs calculated with TorchFDTD, m cells per spacing (Fig. 4)"""
+    """the same shares for the slabs calculated with TorchFDTD, m cells per spacing (Fig. 4); kinds ball, ball_sh83, einc, and ball_sh83_H120 for the test of the grid"""
     q=T4[kind,m,H,pol];T,Rr=np.array(q['T']),np.array(q['R']);s=np.array(q['fwd'])+np.array(q['bwd']);return T,Rr,np.where(s<.02,s,np.maximum(s,1-T-Rr))
 BIN=[(.175,.235),(.25,.33),(.39,.47),(.55,.6)]
 def b(v,lo,hi):j=(x>lo)&(x<hi)&~near;j=j if j.sum()>1 else (x>lo)&(x<hi);return v[j]

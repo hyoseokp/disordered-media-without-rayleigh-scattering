@@ -1,4 +1,5 @@
-"""Fig. 3: construction of the particle shapes: membrane resting on equal paraboloids at random positions (two dimensions, equal heights, f = 0.2); solution of the obstacle problem, calculated here in about a minute."""
+"""Fig. 3: construction of the particle shapes: membrane resting on equal paraboloids at random positions (two dimensions, equal heights, f = 0.2); solution of the obstacle problem, calculated here in about a minute.
+(b) from top to bottom: charge density in units of that of the particles, height u, its second derivative along the section."""
 from style import *
 from scipy.spatial import cKDTree
 import matplotlib.pyplot as plt
@@ -25,12 +26,16 @@ from scipy.ndimage import gaussian_filter as gf;S=np.clip((gf(T.astype(float),2.
 a.plot_surface(X,Y,u*z,facecolors=sh,rstride=k,cstride=k,linewidth=0,antialiased=False,shade=False,rasterized=True)
 a.set_box_aspect((L,L,1.6));a.view_init(38,-60);a.set_axis_off();a.set_zlim(z*u.min(),z*u.max()+.1)
 # section along the row that crosses most contact regions
-best=max(range(n),key=lambda j:((T[:,j]&~np.roll(T[:,j],1)).sum(),T[:,j].sum()));t=T[:,best];b=fig.add_axes([.475,.17,.245,.70])
+best=max(range(n),key=lambda j:((T[:,j]&~np.roll(T[:,j],1)).sum(),T[:,j].sum()));t=T[:,best];X0,BW=.475,.245;uxx=((np.roll(u,-1,0)+np.roll(u,1,0)-2*u)/h**2)[:,best];ti=t&np.roll(t,1)&np.roll(t,-1);print('second derivative in contact',uxx[ti].min(),uxx[ti].max())
+A=[fig.add_axes([X0,y,BW,q]) for y,q in((.725,.145),(.375,.33),(.17,.185))]
+for q,y,yl,yt,l in zip(A,(np.where(t,1.,-f/(1-f)),u[:,best],uxx),((-.6,1.4),(-.125,.015),(-1.6,1.9)),([0,1],[-.1,-.05,0],[-1,0,1]),('Charge','$u/a^2$','$\\partial_x^2u$')):
+    q.fill_between(x,0,1,where=t,color='#fbd9da',lw=0,transform=q.get_xaxis_transform(),zorder=0);q.plot(x,y,color=B,lw=1.1);q.plot(x,np.where(t if q is A[1] else ti,y,np.nan),color=O,lw=2.1,solid_capstyle='butt')
+    q.set_xlim(0,L);q.set_ylim(*yl);q.set_yticks(yt);q.set_ylabel(l);q.yaxis.set_label_coords(-.20,.5)
+    if q is not A[2]:q.set_xticklabels([])
 for p in P:
     for sx in(-L,0,L):
-        dy=(p[1]-x[best]+L/2)%L-L/2;v=-((x-p[0]-sx)**2+dy**2)/2;ok=v>-.17;b.plot(np.where(ok,x,np.nan),np.where(ok,v,np.nan),color='.62',lw=.7)
-b.plot(x,u[:,best],color=B,lw=1.3);b.plot(x,np.where(t,u[:,best],np.nan),color=O,lw=2.4,solid_capstyle='butt')
-b.fill_between(x,-.17,-.161,where=t,color=O,lw=0);b.set_xlim(0,L);b.set_ylim(-.17,.02);b.set_yticks([-.15,-.1,-.05,0]);b.set_xlabel('Position / $a$',labelpad=1);b.set_ylabel('Height $u/a^2$',labelpad=1)
+        dy=(p[1]-x[best]+L/2)%L-L/2;v=-((x-p[0]-sx)**2+dy**2)/2;ok=v>-.125;A[1].plot(np.where(ok,x,np.nan),np.where(ok,v,np.nan),color='.62',lw=.7,zorder=1)
+A[2].set_xlabel('Position / $a$',labelpad=1)
 g=fig.add_axes([.758,.17,.70*H/W,.70]);g.contourf(x,x,gf(T.astype(float),1.5,mode='wrap').T,levels=[.5,1.5],colors=[O]);g.plot(P[:,0],P[:,1],'k.',ms=2.2,mew=0);g.axhline(x[best],color=B,lw=.7,ls='--');g.set_xlim(0,L);g.set_ylim(0,L);g.set_aspect('equal');g.set_xlabel('Position / $a$',labelpad=1)
 for q,s,tt in((.012,'(a)','Membrane on paraboloids'),(.425,'(b)','Section'),(.738,'(c)','Particles')):fig.text(q,.93,s+'  '+tt)
 fig.savefig(HERE+'fig3.png',dpi=300);fig.savefig(HERE+'fig3.pdf',dpi=600)

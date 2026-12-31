@@ -15,11 +15,11 @@ Construction of the shapes, shown in two dimensions for random positions. A memb
 
 ![Field inside identical spheres at random and stealthy positions and inside shaped particles](docs/images/fields.png)
 
-Deviation of the static field from its mean, (a) for identical spheres at random positions, (b) for identical spheres at stealthy positions and (c) for shaped particles at the positions of (b) (permittivity 12, volume fraction 0.2, cube of edge 5*a* cut out of a periodic box). (d) Ratio of the spacing *a* to the mean free path &#8467; against the wave number *k* of light in the three media.
+Deviation of the static field from its mean, (a) for identical spheres at random positions, (b) for identical spheres at stealthy positions and (c) for shaped particles at the positions of (a) (permittivity 12, volume fraction 0.2, cube of edge 5*a* cut out of a periodic box). (d) Ratio of the spacing *a* to the mean free path &#8467; against the wave number *k* of light in the three media.
 
 ![Waves in slabs of spheres and of shaped particles, transmission and scattered fraction](docs/images/slabs.png)
 
-A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): (a) identical spheres at random positions, (b) identical spheres at stealthy positions and (c) shaped particles at the positions of (a). (d) Power transmitted without deflection against the thickness. At 800 spacings and *ka* about 1 it is 57 %, 76 % and 99.9 %. The shaped particles transmit more than 99 % at all calculated wavelengths from 5.7*a* to 25.7*a* in the host (Fig. 5, `figures/fig5.py`). (e) Fraction of the power scattered by slabs of 800 spacings.
+A wave enters slabs of 400 spacings from the left (*ka* = 1.34, permittivity 12): (a) identical spheres at random positions, (b) identical spheres at stealthy positions and (c) shaped particles at the positions of (a). (d) Power transmitted without deflection against the thickness. At 800 spacings and *ka* about 1 it is 57 %, 94 % and 99.9 %. (e) Fraction of the power scattered by slabs of 800 spacings. (f) Transmission of these slabs against the wavelength in the host, all calculated points; the lines are fits of exp(&minus;*Ak*&#8308;) for the spheres and exp(&minus;*Bk*&#8312;) for the shaped particles. The shaped particles transmit more than 99 % at all calculated wavelengths from 5.7*a* to 25.7*a*.
 
 ## The media
 
@@ -28,17 +28,19 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 | files in [`media/`](media) | what |
 |---|---|
 | `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), in units of *a*, edge of the cube N<sup>1/3</sup> |
-| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S12), volume fraction 0.2 |
-| `slabs/pat_einc@12_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2, heights for 12 cells per spacing (Fig. 4) |
+| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S6), volume fraction 0.2 |
+| `slabs/pat_einc@12_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2, heights for 12 cells per spacing (Fig. 4(c, d)) |
+| `slabs/pat_einc@16_H800.npz` | the same particles, heights for 16 cells per spacing (Fig. 4(e, f)) |
 | `slabs/pat_einc_H800.npz`, `slabs/pat_einc@12_H200.npz` | the same for 9 cells per spacing, and 51,200 particles in a cell of 16 &times; 16 &times; 200 |
 | `slabs/pat_ball_H800.npz` | identical spheres at the positions of the slab of 800 spacings, volume fraction 0.2 |
-| `slabs/pat_ball_sh_H800.npz` | identical spheres at stealthy positions, window 3.1/*a*, same cell, number and volume fraction |
+| `slabs/pat_ball_sh83_H800.npz` | identical spheres at stealthy positions, window 3.1/*a*, least distance 0.83*a*, same cell, number and volume fraction |
+| `slabs/pat_ball_sh83_H120.npz`, `slabs/sh83_L12_H*.npy` | stealthy positions of the same kind in thinner slabs, for the test of the grid (16 &times; 16 &times; 120) and with 12 &times; 12 &times; 48 and 12 &times; 12 &times; 96 |
 | `slabs/pat_*.npz` (others) | positions of 204,800 identical spheres with a smooth edge, volume fraction 0.1 |
-| `rods/*.npz` | contours of shaped rods, area fraction 0.35 |
-| `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search in periodic cubes, in units of the edge of the cube, volume fraction 0.1, names KIND_N_window_seed |
+| `rods/*.npz` | contours of shaped rods, area fraction 0.35; `r500_1_M24` and `s500_0_M24` are the media of the static values in two dimensions in the Supplemental Material |
+| `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search in periodic cubes, in units of the edge of the cube, volume fraction 0.1, names KIND_N_window_seed. The positions `x0` are the stealthy patterns of the test of Eq. (5), with windows of 2.03/*a* to 4.15/*a* and a least distance of 0.726*a*. `data/search/law.jsonl` lists the 209 of them. Files of the kinds `one`, `two`, `alld` and `pair` hold `x0` only |
 | `spheres_smooth/*.npz`, `polarization/*.npz` | positions in periodic cubes, in units of the edge of the cube |
 
-In the names `rsa` or `R` stands for random positions (random sequential addition), `shu`, `sh` or `S` for stealthy ones, `einc` and `tuned` for shaped particles, `ball` and `spheres` for identical spheres, `rule` for positions at which the density and the dipole fields of the neighbors have no Fourier component in the window, and `all` and `relax` for positions solved for a permittivity of 12.
+In the names `rsa` or `R` stands for random positions (random sequential addition), `sh83` for stealthy ones with the window 3.1/*a* and the least distance 0.83*a* (all stealthy positions of Figs. 1, 2 and 4; the box of 216 particles of Table S6 has 4.91/*a* and 0.83*a*), `shu`, `sh` or `S` for other stealthy ones, `einc` and `tuned` for shaped particles, `ball` and `spheres` for identical spheres, `rule` for positions at which the density and the dipole fields of the neighbors have no Fourier component in the window, and `all` and `relax` for positions solved for a permittivity of 12.
 
 **Shaped particles in three dimensions.** A medium is stored as positions `x` and heights `h`. The particles are the regions in which the smallest function *u* with
 
@@ -48,10 +50,10 @@ touches the paraboloids on the right. The map of the particles on a grid is calc
 
 ```bash
 cd boxes
-python shape.py ../media/boxes/512_shu35_0_n192_M14.npz 96 map.npz      # 12 cells per spacing, some seconds
+python shape.py ../media/boxes/512_sh83_0_n192_M14.npz 96 map.npz      # 12 cells per spacing, some seconds
 ```
 
-`map.npz` holds the share of every grid cell that is filled (`s`, periodic) and the edge of the cube (`L`). The heights in the files are adjusted so that the volume of the particles, too, is stealthy for |**Q**| < &pi;/*a* (3.1/*a* in the slab, 3.31/*a* in the box of 216 particles). They belong to the grid in the name of the file (`n` cells per edge). On another grid the volume is stealthy only approximately. The fields inside are equal for any heights. The heights change only the volumes: with equal heights the fluctuations of the filled volume are small at long wavelengths, with adjusted heights they vanish in the window. The files also contain the volume `V` of each particle, its half axes `axes` (ellipsoid with the same second moments) and the distance `centre` of its centroid from its point.
+`map.npz` holds the share of every grid cell that is filled (`s`, periodic) and the edge of the cube (`L`). The heights in the files are adjusted so that the volume of the particles, too, is stealthy for |**Q**| < 3.1/*a* (3.31/*a* in the box of 216 particles). They belong to the grid in the name of the file (`n` cells per edge). On another grid the volume is stealthy only approximately. The fields inside are equal for any heights. The heights change only the volumes: with equal heights the fluctuations of the filled volume are small at long wavelengths, with adjusted heights they vanish in the window. The files also contain the volume `V` of each particle, its half axes `axes` (ellipsoid with the same second moments) and the distance `centre` of its centroid from its point.
 
 **Rods.** Rod *i* has its centroid at the complex number `x[i]` (depth + i &times; width) and the radii `r[i]` at 96 equally spaced angles from 0 to 2&pi;:
 
@@ -62,7 +64,7 @@ t = 2*np.pi*np.arange(96)/96
 contours = z['x'][:, None] + z['r']*np.exp(1j*t)      # (1265, 96), in units of a
 ```
 
-`f1265_0` is the sample of Fig. 6 and `f4000_0` one of the same kind that is three times as thick. The faces are part of the calculation of both. A piece cut out of a larger medium scatters more. `r4000_0`, `r500_1` (random positions) and `s500_0` (stealthy positions) fill a periodic square of edge `L`. In a sample with a spacing of 4.5 mm `f1265_0` has a smallest gap of 0.46 mm and a smallest radius of curvature of 0.27 mm.
+`r500_1` (random positions) and `s500_0` (stealthy positions) fill a periodic square of edge `L`. `r500_1_M24` and `s500_0_M24` are the same media refined with 24 multipole orders and 160 angles (use 160 instead of 96 above). From them come the static values for 500 rods in the Supplemental Material (`python tables.py statics2d`). The other rods are not in the present version of the article: `r4000_0` is a larger periodic square with random positions, `f1265_0` is the sample of `figures/rods.py` and `f4000_0` one of the same kind that is three times as thick. The faces are part of the calculation of the last two. A piece cut out of a larger medium scatters more. In a sample with a spacing of 4.5 mm `f1265_0` has a smallest gap of 0.46 mm and a smallest radius of curvature of 0.27 mm.
 
 ## Installation
 
@@ -79,8 +81,8 @@ This is enough for the figures and tables. The programs for the media and waves 
 ## Quick checks
 
 ```bash
-python figures/fig2.py                    # any of fig1 to fig6 and figS1, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
-python tables.py                          # numbers of Tables S2 to S13
+python figures/fig2.py                    # any of fig1 to fig4, rods and optimized, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
+python tables.py                          # numbers of Tables S2 to S6, of the text, and of data that are not in the article
 cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from their positions: static F and a wave, half a minute
 ```
 
@@ -90,7 +92,7 @@ cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from thei
 
 - The static scattering coefficient *F* of the shaped particles in three dimensions is set by the grid. It falls as the cells are made smaller. The stored values are upper limits.
 - The waves in periodic boxes rest on few final states, and *a*/&#8467; is good to a factor of about 1.5. The exponents are fits to two to four wave numbers.
-- There is one slab of each kind with 800 spacings, and one polarization at this thickness. With 12 cells per spacing the scattering of the slab of shaped particles for *ka* below about 0.8 is an upper limit. The transmission of the identical spheres at random positions is 0.57 at 800 spacings and *ka* about 1. An extrapolation from 12 and 16 cells gives 0.59.
+- There is one slab of each kind with 800 spacings, and one polarization at this thickness. The scattering of the slab of shaped particles for *ka* below about 0.8 is an upper limit: from 12 to 16 cells per spacing it falls by 57 % at *ka* = 0.48 and by 29 % at 0.68, but by 4 % and 2 % at 0.85 and 1.01. The transmission of the identical spheres at random positions is 0.57 at 800 spacings and *ka* about 1. An extrapolation from 12 and 16 cells gives 0.59.
 - The identical spheres in the slabs with volume fraction 0.1 have a smooth edge of width 0.12*a*. Their numbers do not hold for spheres with a sharp surface.
 - The fields are equal only in the static limit. Above *k* = *K*/2, where *K* is the window of the volume, nothing is guaranteed.
 
@@ -100,8 +102,8 @@ cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from thei
 |---|---|
 | [`media/`](media) | positions, particle shapes and rod contours |
 | [`data/`](data) | records behind every figure and table |
-| [`figures/`](figures) | scripts for the figures of the article and of the Supplemental Material |
-| [`tables.py`](tables.py) | numbers of the tables of the Supplemental Material |
+| [`figures/`](figures) | scripts for the figures of the article, `rods.py` and `optimized.py` for data that are not in the article |
+| [`tables.py`](tables.py) | numbers of the tables and of the text of the Supplemental Material |
 | [`boxes/`](boxes) | shaped particles in periodic boxes: obstacle problem, adjustment of the heights, static solution, waves |
 | [`slabs/`](slabs) | thick slabs in the time domain, making of their patterns |
 | [`rods/`](rods) | contours of rods, static response, multiple scattering, time domain |
@@ -131,11 +133,13 @@ For questions, please open an issue.
   year   = {2026},
   doi    = {10.5281/zenodo.25613491},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
-  note   = {Version 1.2.3}
+  note   = {Version 1.3.0}
 }
 ```
 
 ## Changes
+
+**1.3.0** New stealthy positions for the identical spheres. The earlier transmission of 0.76 through 800 spacings at *ka* about 1 came from nearly touching spheres on a coarse grid: the least distance of the centers was 0.726*a*, the diameter of the spheres, and the grid had 12 cells per spacing. With a least distance of 0.83*a*, the same as at random positions, and 16 cells per spacing the transmission is 0.94. In slabs of 100 spacings most of the difference comes from the positions (0.971 before, 0.993 now, both with 16 cells) and a smaller part from the grid (old positions: 0.965 with 12, 0.974 with 20 cells). All stealthy boxes of Figs. 1 and 2 and the thinner slabs were replaced and calculated again. The slab of shaped particles with 800 spacings was calculated with 16 cells per spacing, too. The shaped particles of Fig. 1 are now those at random positions. New programs: `slabs/fdtd_multi.py` (slabs on several GPUs) and `boxes/stau.py` (*S*<sub>&tau;</sub> of Eq. (5)). New records: all 209 patterns of the test of Eq. (5) (`tables.py law`; 46 of them were missing) and the static values of 500 rods with 24 multipole orders (`tables.py statics2d`). Figure and table numbers follow the new version of the article: the former Fig. 5 is Fig. 4(f), and the scripts of the former Figs. 6 and S1 are `figures/rods.py` and `figures/optimized.py`. The positions, records and pictures of the old stealthy patterns were removed. They are in version 1.2.3.
 
 **1.2.3** Inset of Fig. 5 with 1 &minus; *T* on a logarithmic axis. New `tables.py balance` for the energy balance of the slabs of Fig. 5 (Table S9); the numbers of the later tables move by one. The data are unchanged.
 
@@ -149,4 +153,4 @@ For questions, please open an issue.
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE), the particle shapes and the data are under [CC BY 4.0](LICENSE-DATA.md). Neither license covers the figures of the article: the pictures in `docs/images/` (parts of Figs. 1, 3 and 4), `box_random.png`, `box_spheres.png` and `box_shaped.png` in `data/figures/` (parts of Fig. 1), and the figures that the scripts write.
+The code is under the [MIT License](LICENSE), the particle shapes and the data are under [CC BY 4.0](LICENSE-DATA.md). Neither license covers the figures of the article: the pictures in `docs/images/` (parts of Figs. 1, 3 and 4), `box_random.png`, `box_sh83.png` and `box_shaped_random.png` in `data/figures/` (parts of Fig. 1), and the figures that the scripts write.

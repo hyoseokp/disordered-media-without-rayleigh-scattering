@@ -1,5 +1,5 @@
 """One thick slab (no repetition along z) of particles with a uniform inner field at random or stealthy places, full Maxwell in the time domain at several permittivity ratios, against equal spheres at the same places.
-python slabu.py OUT.jsonl PLACES LX H CELLS TAPER KC RATIO,.. SEED      PLACES rsa | shu35; window |Q| < KC; CELLS per spacing in the time domain (the map has twice as many)"""
+python slabu.py OUT.jsonl PLACES LX H CELLS TAPER KC RATIO,.. SEED      PLACES rsa | shu35 | sh83 (stored, ../media/slabs/sh83_L*_H*.npy); window |Q| < KC; CELLS per spacing in the time domain (the map has twice as many)"""
 import sys,os,json,time
 import numpy as np,torch
 import slab5
@@ -58,7 +58,7 @@ def run(A,eo,pol):
         q+=1
     left=float(max(abs(v).max() for v in y.F[:3]));return S,dict(steps=q,cells=nx*nx*nz,rate=nx*nx*nz*q/(time.time()-t0),left=left)
 O,places,Lx,H,m,taper,KC=sys.argv[1:8];Lx,H,KC=map(float,(Lx,H,KC));m=int(m);rs=[float(v) for v in sys.argv[8].split(',')];sd=int(sys.argv[9]);lt=float(taper);th=.2;t0=time.time();B=np.array([Lx,Lx,H]);N=int(round(B.prod()));n=[int(round(2*m*b)) for b in B];d=1/(2*m);z0=2*(18+4*m);dx=1/m;shape=(int(round(Lx*m)),)*2+(int(round((H+8)*m))+36,)
-x=rsa(B,N,.83,700+sd) if places=='rsa' else stealthy(N,tuple(B),(36*pi**2*.35)**(1/3),th,sd,dev);x=x%B;tag=f'{places}_L{Lx:g}_H{H:g}_m{m}_s{sd}';D=cKDTree(x,boxsize=B).query(x,2)[0][:,1];print(f'{tag} N={N} map {n} pairs in the window/(N/2) {B.prod()*KC**3/(6*pi**2)/N:.2f} nearest pair {D.min():.3f} {time.time()-t0:.0f}s',flush=True)
+x=rsa(B,N,.83,700+sd) if places=='rsa' else np.load(f'../media/slabs/sh83_L{Lx:g}_H{H:g}.npy') if places=='sh83' else stealthy(N,tuple(B),(36*pi**2*.35)**(1/3),th,sd,dev);x=x%B;tag=f'{places}_L{Lx:g}_H{H:g}_m{m}_s{sd}';D=cKDTree(x,boxsize=B).query(x,2)[0][:,1];print(f'{tag} N={N} map {n} pairs in the window/(N/2) {B.prod()*KC**3/(6*pi**2)/N:.2f} nearest pair {D.min():.3f} {time.time()-t0:.0f}s',flush=True)
 slab5.KK=grid(KC,Lx)
 for which in('uniform','spheres'):
     s,rec=medium(x,B,n,d,th,KC) if which=='uniform' else (balls(x,n,d,th),[]);s=s.float();torch.cuda.empty_cache();fl=float(s.mean())

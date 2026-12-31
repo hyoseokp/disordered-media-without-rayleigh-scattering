@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,bm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks
+\title{Eighth-power scattering by a finite patch\\ of shaped particles}
+\author{Hyoseok Park}
+\date{31 December 2026\\[1ex]\small Department of Physics, Chungnam National University, Daejeon, Republic of Korea}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent For any finite set of sites we construct one convex dielectric particle around each site such that the
+whole patch, embedded in a medium with its effective permittivity, has the scattering cross section
+$\sigma=Ck^8+o(k^8)$ with $C>0$. The Rayleigh term $k^4$ and the term $k^6$ are absent. The result holds for
+Maxwell's equations, for every direction and polarization of the incident wave, and for every positive
+permittivity of the particles different from that of the host.
+\end{abstract}
+
+\section{Result}
+The construction is that of Liu, James and Leo~\cite{Liu2007} for periodic media, with a floor added to the obstacle so that the patch is finite.
+ The permittivity of the host is 1. The particles have the permittivity $1+\delta$ with $\delta>-1$,
+$\delta\neq0$. The permeability is constant. Let $y_1,\dots,y_N\in\R^3$ be distinct sites, $0<f<1$,
+$b=(1-f)/3$ and $h>0$. Let $u$ be the minimizer of
+\begin{equation}\label{eq:obst}
+ \int\bigl(\tfrac12|\nabla v|^2+fv\bigr)\dd x\quad\text{among } v\ge\psi,\qquad
+ \psi(x)=\max\Bigl(0,\ \max_i\bigl\{h-\tfrac b2|x-y_i|^2\bigr\}\Bigr).
+\end{equation}
+The patch is $\Omega=\{u>0\}$, particle $i$ is the set $D_i$ where $u$ touches the $i$th paraboloid inside
+$\Omega$, and $\chi$ is the indicator function of $D=\bigcup_iD_i$. The permittivity is $\varepsilon=1+\delta\chi$ in $\Omega$ and
+\begin{equation}\label{eq:eps}
+ \varepsilon_*=1+fc,\qquad c=\frac{\delta}{1+b\delta},
+\end{equation}
+outside. Integration of Eq.~\eqref{eq:lap} below gives $|D|=f|\Omega|$, so that $f$ is the volume fraction of the particles in the patch, and $\varepsilon_*$ is the Maxwell Garnett permittivity at this fraction.
+It is the effective permittivity of the patch in the sense that a uniform static field outside is not disturbed (Proposition~\ref{pr:static}). We write $\alpha=c/\varepsilon_*$, and $k$ is the wave number in the exterior.
+
+\begin{theorem}\label{th:main}
+Every $D_i$ is convex and contains a ball around $y_i$. For every direction $d$ and every transverse polarization $p$, $|p|=1$, of the incident
+plane wave, the total scattering cross section of the patch is
+\begin{equation}
+ \sigma(k)=C\,k^8+o(k^8)\quad(k\to0),\qquad 0<C<\infty .
+\end{equation}
+\end{theorem}
+
+The match of the exterior is needed. If the exterior is the host itself, the static dipole moment of any set of
+particles with $\delta\ne0$ and positive volume is nonzero and $\sigma\propto k^4$. Indeed, with $m=\delta\chi$ and $A=-G_0$ from Lemma~\ref{le:T}, its component along $p$ is $\delta\ip{\chi p}{(1+\delta\chi A\chi)^{-1}\chi p}$, and $1+\delta\chi A\chi\ge\min(1,1+\delta)>0$.
+
+\section{The obstacle problem}
+\begin{proposition}\label{pr:obst}
+The minimizer $u$ exists and is unique, has compact support and is of class $C^{1,1}$. Almost everywhere
+\begin{equation}\label{eq:lap}
+ \Delta u=f\mathbf 1_\Omega-\chi,\qquad \nabla^2u=-b\,I\ \text{ in the particles.}
+\end{equation}
+Every $D_i$ is convex and contains a ball around $y_i$.
+\end{proposition}
+\begin{proof}
+\emph{Existence and support.} Minimize first over $\psi+H^1_0$ of a large ball. The functional is strictly convex and coercive,
+so the minimizer is unique. It is the smallest function $v\geq\psi$ with $\Delta v\le f$, and $\Delta u=f$ where $u>\psi$. For one site at the origin
+the solution is radial. With $q=f^{1/3}$, $R^2=2h/(1-q)$ and $R_o=R/q$,
+\begin{equation}\label{eq:radial}
+ u'(r)=-br\ (r\le R),\qquad u'(r)=\tfrac13\bigl(fr-R^3/r^2\bigr)\ (R\le r\le R_o),\qquad u=0\ (r\ge R_o).
+\end{equation}
+At $r=R$ the two derivatives agree because $f-1=-3b$, and at $R_o$ the derivative vanishes. Integration from $R_o$ inwards gives $u(0)=\tfrac12(1-q)R^2=h$. For $H$ large enough the one-site obstacle $\max(0,H-\frac b2|x|^2)$ lies above $\psi$, because $\psi$ has bounded support and $H-\frac b2|x|^2\ge\psi$ there. Its solution therefore lies above $u$. Hence $u$ vanishes near the boundary of a large ball, and its extension by zero does not depend on the ball.
+
+\emph{Regularity.} The function $\psi+\tfrac b2|x|^2$ is a maximum of convex functions and therefore convex. Hence, for every $t\in\R^3$,
+\[
+ v(x)=\tfrac12\bigl[u(x+t)+u(x-t)\bigr]+\tfrac b2|t|^2
+\]
+satisfies $v\ge\psi$ and $\Delta v\le f$, so that $v\ge u$. This says $\nabla^2u\ge-bI$ in the sense of distributions. With $\Delta u\le f$, every
+second derivative along a unit vector is at most $f+2b$. Thus $-bI\le\nabla^2u\le(f+2b)I$ and $u\in C^{1,1}$. A Lipschitz function has zero gradient almost everywhere on each of its
+level sets. Applied to the components of $\nabla(u-\psi_i)$ on $D_i$, where $\psi_i=h-\frac b2|x-y_i|^2$, and to those of $\nabla u$ on $\{u=0\}$, this gives Eq.~\eqref{eq:lap}. Points of $\Omega$ that touch
+no paraboloid have $\Delta u=f$.
+
+\emph{Particles.} The function $w=u+\frac b2|x|^2$ is convex, and $w\geq a_i$ with the affine function $a_i=\psi_i+\frac b2|x|^2$. The contact set $\{w=a_i\}$ is therefore closed and
+convex. Two paraboloids, or a paraboloid and the floor $0$, cannot be touched at the same point, since $u$ is differentiable there and the gradients of the obstacles differ. (A
+paraboloid that reaches the height 0 has a nonzero gradient there.) So $u>0$ on $\{w=a_i\}$, which is therefore $D_i$.
+
+\emph{Volume.} Since $u\ge\psi$ and $u\le h$ by comparison with the constant $h$, we have $u(y_i)=h$. Take a ball $B$ of radius $\rho$ around $y_i$ in which $\psi=\psi_i$. For $0<s<\rho$ let
+$g_s$ be the $C^1$ function with $g_s(0)=h$, $g_s'=-br$ for $r\le s$ and $g_s'=\frac13(fr-s^3/r^2)$ for $s\le r\leq\rho$. It satisfies $g_s\ge\psi_i$ and $\Delta g_s\le f$. Its value at $\rho$ tends to
+$h+f\rho^2/6>h\ge u$ for $s\to0$. For small $s$ the function equal to $\min(u,g_s)$ in $B$ and to $u$ elsewhere is therefore a competitor with Laplacian at most $f$, so that $u\le g_s$ in $B$ and
+$u=\psi_i$ for $r\le s$.
+\end{proof}
+\begin{lemma}\label{le:mom}
+For all $i,j$ and every unit vector $d$, with $X=d\cdot x$,
+\begin{gather}
+ \int\partial_i\partial_ju\dd x=0,\qquad \int x_l\,\partial_i\partial_ju\dd x=0,\qquad
+ \int X^2\,\partial_i\partial_ju\dd x=2d_id_j\int u\dd x,\label{eq:mom}\\
+ \int|\nabla u|^2\dd x\le(1-f)\int u\dd x,\qquad \int u\dd x>0 .\label{eq:energy}
+\end{gather}
+\end{lemma}
+\begin{proof}
+Integrate by parts twice; $u$ and $\nabla u$ are Lipschitz continuous and vanish outside $\Omega$. For Eq.~\eqref{eq:energy},
+$\int|\nabla u|^2=-\int u\Delta u=\int u(\chi-f\mathbf 1_\Omega)\le(1-f)\int u$, and $u>0$ on the nonempty open set $\Omega$.
+\end{proof}
+
+\section{The static field}
+Let $a=\varepsilon/\varepsilon_*$ and $m=a-1$, so that $m=0$ outside $\Omega$. Define the matrix fields $P=I+c\nabla^2u$ and
+\begin{equation}\label{eq:J}
+ J=\alpha\bigl[-\Delta u\,I-fc\,\nabla^2u\bigr].
+\end{equation}
+\begin{proposition}\label{pr:static}
+$mP=J$ and $aP=I+\alpha(\nabla^2u-\Delta u\,I)$. Hence $Pp$ is the static electric field when the uniform field $p$ is applied. In every particle it equals
+$p/(1+b\delta)$. The excess polarization $Jp$ satisfies
+\begin{equation}\label{eq:zero}
+ \int J\dd x=0,\qquad \int x_lJ\dd x=0\quad(l=1,2,3).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the particles $\nabla^2u=-bI$ and $\Delta u=f-1$, elsewhere in $\Omega$ $\varepsilon=1$ and $\Delta u=f$, and outside $u=0$. In each case the identities follow by substitution of
+Eq.~\eqref{eq:eps}. $Pp$ is the gradient of $p\cdot x+c\,p\cdot\nabla u$, the columns of $\nabla^2u-\Delta u\,I$ have no divergence, and $P=I$ outside $\Omega$. The solution of
+finite energy is unique since $a$ is bounded below by a positive constant. Equation \eqref{eq:zero} follows from Eq.~\eqref{eq:mom}.
+\end{proof}
+The first identity in Eq.~\eqref{eq:zero} removes the dipole moment and with it the term $k^4$. The second one removes the first moment, which would give a term $k^6$.
+
+\section{Expansion of the wave problem}
+With the time dependence $e^{-i\omega t}$ the field of the incident wave $pe^{ikd\cdot x}$ solves $\curl\curl E-k^2E=k^2mE$. In $L^2(\Omega)^3$ this is
+\begin{equation}\label{eq:ls}
+ E=pe^{ikd\cdot x}+G_k(mE),\qquad G_kv=(k^2+\nabla\nabla\cdot)\int\frac{e^{ik|x-y|}}{4\pi|x-y|}\,v(y)\dd y,
+\end{equation}
+where the second derivatives are taken in the sense of distributions. Thus $mE=T_k(pe^{ikd\cdot x})$ with $T_k=m(1-G_km)^{-1}$. We write $\ip vw=\int v^*w\dd x$, antilinear in the first argument. With
+\begin{equation}\label{eq:far}
+ M(s)=\int_\Omega e^{-iks\cdot x}\,m(x)E(x)\dd x,\qquad
+ F(s)=\frac{k^2}{4\pi}(I-ss^{T})M(s),\qquad \sigma=\int_{S^2}|F(s)|^2\dd s
+\end{equation}
+$F$ is the far-field amplitude, $E_{\rm sc}=F(\hat x)e^{ik|x|}/|x|+O(|x|^{-2})$.
+
+\begin{lemma}\label{le:T}
+$-G_0$ is the compression to $\Omega$ of the projection onto longitudinal fields, so that $0\le-G_0\le1$. The operator $1-G_0m$ is invertible, $T_0$ is self-adjoint, and $T_0p=Jp$ for constant $p$. In operator norm
+\begin{equation}\label{eq:exp}
+ G_k=G_0+k^2G_2+O(k^3),\qquad T_k=T_0+k^2T_0G_2T_0+O(k^3).
+\end{equation}
+The operator $G_2$ has the kernel $\frac{1}{4\pi|x|}I-\nabla\nabla\frac{|x|}{8\pi}$, and on fields $v$ with compact support
+\begin{equation}\label{eq:G2}
+ \ip{v}{G_2v}=\int\frac{\dd^3\xi}{(2\pi)^3}\,\frac{|(I-\hat\xi\hat\xi^{T})\hat v(\xi)|^2}{|\xi|^2}\qquad\text{if }\int v\dd x=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The symbol of $\nabla\nabla\cdot(4\pi|x|)^{-1}*$ is $-\hat\xi\hat\xi^T$, which gives the first statement. Put $A=-G_0$, $S=A^{1/2}$. Since $m$ is real and $m\ge m_0:=\min(1,1+\delta)/\varepsilon_*-1>-1$ in $\Omega$, $1+SmS\ge\min(1,1+m_0)>0$ is
+invertible, and so is $1+Am=1+S(Sm)$, because $1+XY$ and $1+YX$ are invertible together. From $m(1+Am)^{-1}=(1+mA)^{-1}m$ we get $T_0^*=T_0$. By Proposition~\ref{pr:static}, $E=Pp$
+satisfies $E=p+G_0(mE)$: $G_0$ annihilates $\alpha(\nabla^2u-\Delta uI)p$, which has no divergence, and maps the gradient field $\nabla^2u\,p$ to its negative, while $J=\alpha(\nabla^2u-\Delta uI)-c\nabla^2u$. Hence $T_0p=Jp$.
+
+The kernel of $G_k$ is $(k^2I+\nabla\nabla)g_k$ with $g_k(x)=e^{ik|x|}/(4\pi|x|)=1/(4\pi|x|)+ik/4\pi-k^2|x|/8\pi+r_k(x)$. On the bounded set of differences $x-y$ the remainder $r_k$ and its
+second derivatives are bounded by $Ck^3$. The constant $ik/4\pi$ vanishes under $\nabla\nabla$, so that there is no term linear in $k$. The part $k^2g_k$ equals $k^2/(4\pi|x|)+O(k^3)$. The terms of order $k^2$ are the kernel of $G_2$,
+and the rest is a kernel bounded by $Ck^3$, which proves the first part of Eq.~\eqref{eq:exp}. Since $1-G_km=[1-(G_k-G_0)T_0](1-G_0m)$ and $\|G_k-G_0\|=O(k^2)$, the operator $1-G_km$ is invertible for small $k$, with an inverse bounded
+uniformly in $k$. The second part follows by applying $T_k-T_0=T_k(G_k-G_0)T_0$ twice. The Fourier transform of $-|x|/8\pi$ is $1/|\xi|^4$ away from $\xi=0$, so that the symbol of $G_2$ is $(I-\hat\xi\hat\xi^T)/|\xi|^2$. If $\int v=0$, then $\hat v(\xi)=O(|\xi|)$ and no term at $\xi=0$ arises. In particular $G_2(\nabla^2u\,p)=0$, because this field is longitudinal, and $G_2[(\nabla^2u-\Delta u)p]=up+G_0(up)$, because the Fourier transform of $(\nabla^2u-\Delta u)p$ is $|\xi|^2\hat u(\xi)(I-\hat\xi\hat\xi^T)p$.
+\end{proof}
+
+\begin{proposition}\label{pr:order}
+Let $X=d\cdot x$ and $Y=s\cdot x$. For every $w\in\mathbb C^3$, uniformly in $s$, $w^*M(s)=k^2B(s,w)+O(k^3)$ with
+\begin{equation}\label{eq:B}
+ B(s,w)=\ip{Jw}{G_2Jp}+\ip{Yw}{T_0(Xp)}-\tfrac12\ip{Y^2w}{Jp}-\tfrac12\ip{Jw}{X^2p}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$w^*M(s)=\ip{e^{ikY}w}{T_k(e^{ikX}p)}$. Expand both exponentials and $T_k$ and use $T_0=T_0^*$ and $T_0p=Jp$. The constant term is $\int w^*Jp=0$. The coefficient of $ik$ is $\ip{Jw}{Xp}-\ip{Yw}{Jp}$ and vanishes by the first moments in
+Eq.~\eqref{eq:zero}. The terms of order $k^2$ form $B$.
+\end{proof}
+Hence $F=O(k^4)$ and $\sigma=O(k^8)$.
+
+\section{The coefficient is positive}
+\begin{proposition}\label{pr:pos}
+The mean of the forward and backward coefficients is
+\begin{equation}\label{eq:Beven}
+ \bar B=\tfrac12\bigl[B(d,p)+B(-d,p)\bigr]=2\alpha\int u\dd x+\alpha^2\int\bigl(|\nabla u|^2-|p\cdot\nabla u|^2\bigr)\dd x ,
+\end{equation}
+and $\bar B\ne0$.
+\end{proposition}
+\begin{proof}
+The second term of Eq.~\eqref{eq:B} is odd in $s$ and drops out. In the last two terms $Y^2=X^2$, and by Eqs.~\eqref{eq:J} and \eqref{eq:mom}
+\begin{align*}
+ -\int X^2p^*Jp\dd x&=\alpha\int X^2\Delta u\dd x+\alpha fc\int X^2\,p^*\nabla^2u\,p\dd x\\
+ &=2\alpha\int u\dd x+2\alpha fc\,|d\cdot p|^2\!\int u\dd x=2\alpha\int u\dd x .
+\end{align*}
+In the first term the longitudinal part of $Jp$ drops out. Its transverse part is $\alpha|\xi|^2\hat u(\xi)(I-\hat\xi\hat\xi^T)p$, so that Eq.~\eqref{eq:G2} and Plancherel's identity give
+$\alpha^2\int(|\nabla u|^2-|p\cdot\nabla u|^2)$.
+
+For $\delta>0$ we have $\alpha>0$, the first term is positive and the second is not negative. For $-1<\delta<0$ we have $\alpha<0$, and Eq.~\eqref{eq:energy} gives
+\[
+ \bar B\le-|\alpha|\,\bigl[2-|\alpha|(1-f)\bigr]\int u\dd x,\qquad
+ |\alpha|(1-f)=\frac{|\delta|(1-f)}{1+(b+f)\delta}<\frac{1-f}{1-b-f}=\frac32 ,
+\]
+since the fraction increases with $|\delta|$. Hence $\bar B\le-\frac12|\alpha|\int u<0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $B(s,w)=w^*B(s)$ and $B_T(s)=(I-ss^T)B(s)$. By Proposition~\ref{pr:order}, $F(s)=\frac{k^4}{4\pi}B_T(s)+O(k^5)$ uniformly in $s$, so that
+\begin{equation}
+ \sigma=Ck^8+O(k^9),\qquad C=\frac1{16\pi^2}\int_{S^2}|B_T(s)|^2\dd s .
+\end{equation}
+Since $p\perp d$, $p^*B_T(\pm d)=B(\pm d,p)$. By Proposition~\ref{pr:pos} at least one of the two is nonzero. $B_T$ is a polynomial in $s$ and thus continuous, so $C>0$.
+\end{proof}
+
+\section{Formal verification}
+The folder \texttt{lean} contains a proof in Lean 4 with the library Mathlib. It is complete, without \texttt{sorry}, and uses only the standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Two sets of facts enter as assumptions
+and are proved only in this text:
+\begin{itemize}
+\item the properties of $u$ in Proposition~\ref{pr:obst} used below, namely $u\in C^{1,1}$, $u>0$ exactly on a bounded set $\Omega$, and Eq.~\eqref{eq:lap} (structure \lean{Patch}). Convexity of the particles and the ball around each site are not used and not formalized;
+\item the properties of the operators in Lemma~\ref{le:T} that come from the Green function: $0\le-G_0\le1$, the action of $G_0$ on the gradient field $\nabla^2u\,p$ and on the field $(\nabla^2u-\Delta u)p$ without divergence,
+the expansion of $G_k$, and the action of $G_2$ on the same two fields (structure \lean{Green}). The far field is defined by Eq.~\eqref{eq:far}.
+\end{itemize}
+The statements in the table and the law $\sigma=Ck^8+o(k^8)$ with $C>0$ are derived from these.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+This text & Lean\\\midrule
+Eq.~\eqref{eq:mom} & \lean{integral_U}, \lean{integral_coord_U}, \lean{integral_sq_U}\\
+Eq.~\eqref{eq:energy} & \lean{energy_le}, \lean{integral_u_pos}\\
+Eq.~\eqref{eq:zero} & \lean{integral_J}, \lean{integral_first_J}\\
+$1-G_0m$ invertible, $T_0=T_0^*$, $T_0p=Jp$ & \lean{isUnit_static}, \lean{T0_symm}, \lean{T0_const}\\
+Eq.~\eqref{eq:exp}, $T_k$ & \lean{T_expansion}\\
+First term of Eq.~\eqref{eq:B} at $w=p$ & \lean{G2_form}\\
+Proposition~\ref{pr:order} & \lean{amplitude_expansion}\\
+Proposition~\ref{pr:pos} & \lean{B_forward_add_backward}, \lean{Beven_ne_zero}\\
+Theorem~\ref{th:main}, cross section & \lean{crossSection_eighth_power}\\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Numerical check}
+For one site the patch is a coated sphere, and the cross section follows from the multipole series of Maxwell's equations without approximation. For $f=0.2$, $R_o=1$ and $k=1/1280$,
+with $\bar F=\frac12p^*[F(d)+F(-d)]$, the series gives
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+$1+\delta$ & Eq.~\eqref{eq:Beven} & $4\pi\operatorname{Re}\bar F/k^4$ & $\sigma/k^8$ & $\log_2[\sigma(2k)/\sigma(k)]$\\\midrule
+12 & $\phantom{-}0.252483109$ & $\phantom{-}0.252483092$ & $0.0040115$ & $7.9999997$\\
+1/12 & $-0.132931391$ & $-0.132931372$ & $0.0016451$ & $7.9999991$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent With the host as the exterior the exponent is 4.0 in both cases. The program is \texttt{coated\_sphere.py}.
+
+\section{Scope}
+The theorem concerns a finite patch at fixed size and $k\to0$. The scattering mean free path of an unbounded medium is a different quantity, defined after the coherent wave has been separated, and is not covered here.
+
+\begin{thebibliography}{1}
+\bibitem{Liu2007} L. Liu, R. D. James, and P. H. Leo, Periodic inclusion--matrix microstructures with constant field inclusions, Metall. Mater. Trans. A \textbf{38}, 781 (2007).
+\end{thebibliography}
+\end{document}

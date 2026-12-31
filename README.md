@@ -66,6 +66,16 @@ contours = z['x'][:, None] + z['r']*np.exp(1j*t)      # (1265, 96), in units of 
 
 `r500_1` (random positions) and `s500_0` (stealthy positions) fill a periodic square of edge `L`. `r500_1_M24` and `s500_0_M24` are the same media refined with 24 multipole orders and 160 angles (use 160 instead of 96 above). From them come the static values for 500 rods in the Supplemental Material (`python tables.py statics2d`). The other rods are not in the present version of the article: `r4000_0` is a larger periodic square with random positions, `f1265_0` is the sample of `figures/rods.py` and `f4000_0` one of the same kind that is three times as thick. The faces are part of the calculation of the last two. A piece cut out of a larger medium scatters more. In a sample with a spacing of 4.5 mm `f1265_0` has a smallest gap of 0.46 mm and a smallest radius of curvature of 0.27 mm.
 
+## Proof for a finite patch
+
+[`proof/`](proof) holds a proof that a finite patch of such particles scatters light in proportion to the eighth power of the frequency at long wavelengths. The particles belong to any finite set of sites, the outer boundary of the patch follows from the same obstacle problem, and the exterior has the effective permittivity. The total cross section is then *Ck*&#8312; + *o*(*k*&#8312;) with *C* > 0 for every direction and polarization and for every permittivity of the particles different from that of the host. The mean free path in an unbounded medium is not covered by this proof.
+
+| file | what |
+|---|---|
+| [`eighth_power.pdf`](proof/eighth_power.pdf), [`eighth_power.tex`](proof/eighth_power.tex) | the proof |
+| [`lean/`](proof/lean) | the same law in Lean 4 with Mathlib, derived from the properties of the obstacle problem and of the Green function that its README lists |
+| [`coated_sphere.py`](proof/coated_sphere.py) | check with the multipole series for one site (exponent 8.000) |
+
 ## Installation
 
 Python 3.10 or newer:
@@ -110,6 +120,7 @@ cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from thei
 | [`spheres_sharp/`](spheres_sharp) | identical spheres: multipoles without a grid, search for positions |
 | [`spheres_smooth/`](spheres_smooth) | identical spheres with a smooth edge: search and waves |
 | [`polarization/`](polarization) | parallel and crossed scattering of identical spheres |
+| [`proof/`](proof) | proof of the eighth-power law for a finite patch, also in Lean 4 |
 | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | commands and running times |
 
 The programs in these folders are the research programs in the form in which they were used, apart from paths. They are compact and only briefly commented. Each folder is complete in itself, so that some files occur more than once.
@@ -139,7 +150,7 @@ For questions, please open an issue.
 
 ## Changes
 
-**1.3.0** New stealthy positions for the identical spheres. The earlier transmission of 0.76 through 800 spacings at *ka* about 1 came from nearly touching spheres on a coarse grid: the least distance of the centers was 0.726*a*, the diameter of the spheres, and the grid had 12 cells per spacing. With a least distance of 0.83*a*, the same as at random positions, and 16 cells per spacing the transmission is 0.94. In slabs of 100 spacings most of the difference comes from the positions (0.971 before, 0.993 now, both with 16 cells) and a smaller part from the grid (old positions: 0.965 with 12, 0.974 with 20 cells). All stealthy boxes of Figs. 1 and 2 and the thinner slabs were replaced and calculated again. The slab of shaped particles with 800 spacings was calculated with 16 cells per spacing, too. The shaped particles of Fig. 1 are now those at random positions. New programs: `slabs/fdtd_multi.py` (slabs on several GPUs) and `boxes/stau.py` (*S*<sub>&tau;</sub> of Eq. (5)). New records: all 209 patterns of the test of Eq. (5) (`tables.py law`; 46 of them were missing) and the static values of 500 rods with 24 multipole orders (`tables.py statics2d`). Figure and table numbers follow the new version of the article: the former Fig. 5 is Fig. 4(f), and the scripts of the former Figs. 6 and S1 are `figures/rods.py` and `figures/optimized.py`. The positions, records and pictures of the old stealthy patterns were removed. They are in version 1.2.3.
+**1.3.0** Proof of the eighth-power law for a finite patch in `proof/`, with a version in Lean 4. New stealthy positions for the identical spheres. The earlier transmission of 0.76 through 800 spacings at *ka* about 1 came from nearly touching spheres on a coarse grid: the least distance of the centers was 0.726*a*, the diameter of the spheres, and the grid had 12 cells per spacing. With a least distance of 0.83*a*, the same as at random positions, and 16 cells per spacing the transmission is 0.94. In slabs of 100 spacings most of the difference comes from the positions (0.971 before, 0.993 now, both with 16 cells) and a smaller part from the grid (old positions: 0.965 with 12, 0.974 with 20 cells). All stealthy boxes of Figs. 1 and 2 and the thinner slabs were replaced and calculated again. The slab of shaped particles with 800 spacings was calculated with 16 cells per spacing, too. The shaped particles of Fig. 1 are now those at random positions. New programs: `slabs/fdtd_multi.py` (slabs on several GPUs) and `boxes/stau.py` (*S*<sub>&tau;</sub> of Eq. (5)). New records: all 209 patterns of the test of Eq. (5) (`tables.py law`; 46 of them were missing) and the static values of 500 rods with 24 multipole orders (`tables.py statics2d`). Figure and table numbers follow the new version of the article: the former Fig. 5 is Fig. 4(f), and the scripts of the former Figs. 6 and S1 are `figures/rods.py` and `figures/optimized.py`. The positions, records and pictures of the old stealthy patterns were removed. They are in version 1.2.3.
 
 **1.2.3** Inset of Fig. 5 with 1 &minus; *T* on a logarithmic axis. New `tables.py balance` for the energy balance of the slabs of Fig. 5 (Table S9); the numbers of the later tables move by one. The data are unchanged.
 

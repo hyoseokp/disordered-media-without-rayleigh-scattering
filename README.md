@@ -28,7 +28,7 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 | files in [`media/`](media) | what |
 |---|---|
 | `boxes/512_*.npy`, `boxes/1728_*.npy` | positions in periodic cubes of 512 or 1728 particles, array (N, 3), in units of *a*, edge of the cube N<sup>1/3</sup> |
-| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S6), volume fraction 0.2 |
+| `boxes/*_n*_M*.npz` | shaped particles in these cubes, and in one of 216 particles for the test with errors of size and position (Table S7), volume fraction 0.2 |
 | `slabs/pat_einc@12_H800.npz` | shaped particles at random positions in a cell of 16 &times; 16 &times; 800, 204,800 particles, volume fraction 0.2, heights for 12 cells per spacing (Fig. 4(c, d)) |
 | `slabs/pat_einc@16_H800.npz` | the same particles, heights for 16 cells per spacing (Fig. 4(e, f)) |
 | `slabs/pat_einc_H800.npz`, `slabs/pat_einc@12_H200.npz` | the same for 9 cells per spacing, and 51,200 particles in a cell of 16 &times; 16 &times; 200 |
@@ -40,7 +40,7 @@ All lengths are in units of the mean spacing *a*, so that the number density is 
 | `spheres_sharp/*.npz` | positions of identical spheres before (`x0`) and after (`x`) the search in periodic cubes, in units of the edge of the cube, volume fraction 0.1, names KIND_N_window_seed. The positions `x0` are the stealthy patterns of the test of Eq. (5), with windows of 2.03/*a* to 4.15/*a* and a least distance of 0.726*a*. `data/search/law.jsonl` lists the 209 of them. Files of the kinds `one`, `two`, `alld` and `pair` hold `x0` only |
 | `spheres_smooth/*.npz`, `polarization/*.npz` | positions in periodic cubes, in units of the edge of the cube |
 
-In the names `rsa` or `R` stands for random positions (random sequential addition), `sh83` for stealthy ones with the window 3.1/*a* and the least distance 0.83*a* (all stealthy positions of Figs. 1, 2 and 4; the box of 216 particles of Table S6 has 4.91/*a* and 0.83*a*), `shu`, `sh` or `S` for other stealthy ones, `einc` and `tuned` for shaped particles, `ball` and `spheres` for identical spheres, `rule` for positions at which the density and the dipole fields of the neighbors have no Fourier component in the window, and `all` and `relax` for positions solved for a permittivity of 12.
+In the names `rsa` or `R` stands for random positions (random sequential addition), `sh83` for stealthy ones with the window 3.1/*a* and the least distance 0.83*a* (all stealthy positions of Figs. 1, 2 and 4; the box of 216 particles of Table S7 has 4.91/*a* and 0.83*a*), `shu`, `sh` or `S` for other stealthy ones, `einc` and `tuned` for shaped particles, `ball` and `spheres` for identical spheres, `rule` for positions at which the density and the dipole fields of the neighbors have no Fourier component in the window, and `all` and `relax` for positions solved for a permittivity of 12.
 
 **Shaped particles in three dimensions.** A medium is stored as positions `x` and heights `h`. The particles are the regions in which the smallest function *u* with
 
@@ -92,7 +92,7 @@ This is enough for the figures and tables. The programs for the media and waves 
 
 ```bash
 python figures/fig2.py                    # any of fig1 to fig4, rods and optimized, seconds from the stored records (fig3 solves a small problem itself, up to a minute)
-python tables.py                          # numbers of Tables S2 to S6, of the text, and of data that are not in the article
+python tables.py                          # numbers of Tables S2 to S7, of the text, and of data that are not in the article
 cd boxes && CPU=1 python exact.py check cpu      # 64 shaped particles from their positions: static F and a wave, half a minute
 ```
 
@@ -144,11 +144,13 @@ For questions, please open an issue.
   year   = {2026},
   doi    = {10.5281/zenodo.25613491},
   url    = {https://github.com/hyoseokp/disordered-media-without-rayleigh-scattering},
-  note   = {Version 1.3.0}
+  note   = {Version 1.3.1}
 }
 ```
 
 ## Changes
+
+**1.3.1** Spheres at random positions whose volumes alone are adjusted (`boxes/volsph.py`, `tables.py volumes`): their static scattering coefficient is about ten times smaller than that of identical spheres, that of the shaped particles five orders of magnitude. Test of the largest window for positions without a smallest distance (`boxes/window.py`). New `tables.py heights` for Table S2; the numbers of the later tables move by one.
 
 **1.3.0** Proof of the eighth-power law for a finite patch in `proof/`, with a version in Lean 4. New stealthy positions for the identical spheres. The earlier transmission of 0.76 through 800 spacings at *ka* about 1 came from nearly touching spheres on a coarse grid: the least distance of the centers was 0.726*a*, the diameter of the spheres, and the grid had 12 cells per spacing. With a least distance of 0.83*a*, the same as at random positions, and 16 cells per spacing the transmission is 0.94. In slabs of 100 spacings most of the difference comes from the positions (0.971 before, 0.993 now, both with 16 cells) and a smaller part from the grid (old positions: 0.965 with 12, 0.974 with 20 cells). All stealthy boxes of Figs. 1 and 2 and the thinner slabs were replaced and calculated again. The slab of shaped particles with 800 spacings was calculated with 16 cells per spacing, too. The shaped particles of Fig. 1 are now those at random positions. New programs: `slabs/fdtd_multi.py` (slabs on several GPUs) and `boxes/stau.py` (*S*<sub>&tau;</sub> of Eq. (5)). New records: all 209 patterns of the test of Eq. (5) (`tables.py law`; 46 of them were missing) and the static values of 500 rods with 24 multipole orders (`tables.py statics2d`). Figure and table numbers follow the new version of the article: the former Fig. 5 is Fig. 4(f), and the scripts of the former Figs. 6 and S1 are `figures/rods.py` and `figures/optimized.py`. The positions, records and pictures of the old stealthy patterns were removed. They are in version 1.2.3.
 

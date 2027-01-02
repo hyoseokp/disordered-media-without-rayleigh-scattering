@@ -1,5 +1,5 @@
 """Numbers of the tables of the Supplemental Material from the stored records in data/ and media/.
-python tables.py [NAME ..]     NAME: static cells powers decay errors (Tables S2 to S6), law statics2d slabs balance shapes waves (numbers in the text), bloch polarization search sharp smooth slabs96 rods (not in the article); without a name all of them."""
+python tables.py [NAME ..]     NAME: heights static cells powers decay errors (Tables S2 to S7), volumes (text on spheres with adjusted volumes), law statics2d slabs balance shapes waves (numbers in the text), bloch polarization search sharp smooth slabs96 rods (not in the article); without a name all of them."""
 import sys,os,json,glob,re,collections,warnings,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__))+'/';DATA=HERE+'data/';MEDIA=HERE+'media/';sys.path.insert(0,HERE+'figures')
 warnings.filterwarnings('ignore',category=RuntimeWarning)
@@ -39,15 +39,23 @@ def shapes():
     """Text on the shapes: volumes and axes of the shaped particles, all boxes and grids"""
     for f in sorted(glob.glob(MEDIA+'boxes/*_M[13]*.npz')):
         z=np.load(f);V=z['V']/z['V'].mean();a=np.sort(z['axes'],1);q=a[:,2]/a[:,0];R=V**(1/3);print(f'{os.path.basename(f)[:-4]:24s} volume rms {V.std():.3f} extremes {V.min():.2f} {V.max():.2f} | radius rms {R.std()/R.mean():.3f} | longest axis mean {q.mean():.2f} largest {q.max():.2f} | centroid rms {(z["centre"]**2).sum(1).mean()**.5:.3f}')
+def heights():
+    """Table S2: a/l of shaped particles with equal and with adjusted heights, random positions, permittivity 12, 24 cells per spacing"""
+    D=rows('boxes/exact.jsonl')
+    for k in sorted({round(d['k'],3) for d in D if d['kind']=='wave' and d['tag'].startswith('512_rsa_') and '_n192_' in d['tag'] and d['ratio']==12 and d['k']<1.55}):
+        print('ka %.2f'%k,' '.join(f'| {m} '+' '.join('%.1e'%(d['inv_kl']*d['k']) for p in (0,1) for d in D if d['kind']=='wave' and d['tag']==f'512_rsa_{p}_n192_M14' and d['medium']==m and d['ratio']==12 and round(d['k'],3)==k) for m in ('equal_heights','tuned')))
+def volumes():
+    """Text on the static solution: F of spheres at random positions whose volumes alone are adjusted, and of identical spheres on the same grid, permittivity 12"""
+    for d in rows('boxes/adjusted_volumes.jsonl'):print(d['tag'],d['cells'],'cells | adjusted %.2e'%d['adjusted'],'| identical','%.2e'%d['equal'] if d['equal'] else '-','| volume rms %.3f'%d['rms'])
 def static():
-    """Table S2: static F, geometric mean of two patterns of 512 particles; spheres without a grid, shaped particles at 24 cells per spacing"""
+    """Table S3: static F, geometric mean of two patterns of 512 particles; spheres without a grid, shaped particles at 24 cells per spacing"""
     M=collections.defaultdict(list);g=boxes('static')
     for d in rows('spheres_sharp/fig2a.jsonl'):
         if d['order']==4:M[d['pattern'].split('_')[0],round(d['ratio'],3)].append(d['F'])
     print('eps_p  random: spheres  shaped    stealthy: spheres  shaped')
     for r in sorted({k[1] for k in M}):print(f'{r:<6g}',*('%14.1e%10.1e'%(gm(M[p,r]),gm([d['F'] for d in g[p,'tuned',512,24,r]])) for p in P))
 def cells():
-    """Table S3: static F of shaped particles against the number of cells per spacing"""
+    """Table S4: static F of shaped particles against the number of cells per spacing"""
     g=boxes('static')
     for p,r in (('sh83',4),('sh83',12),('sh83',50),('rsa',12)):print(f'{P[p]:9s} eps_p {r:<3d}','  '.join(f'{c} cells: '+'%.1e'%gm([d['F'] for d in g[p,'tuned',512,c,r]]) for c in (16,24,32)))
 def waves():
@@ -72,7 +80,7 @@ def statics2d():
     print('positions  eps_p   circular   shaped')
     for d in rows('rods/static.jsonl'):print('%-9s %6.4g %10.1e %8.1e'%({'r':'random','s':'stealthy'}[os.path.basename(d['file'])[0]],d['ratio'],d['circles']['F'],d['uniform']['F']))
 def powers():
-    """Table S4: exponents of 1/l for k < K/2 (number of wave numbers in parentheses)"""
+    """Table S5: exponents of 1/l for k < K/2 (number of wave numbers in parentheses)"""
     g=boxes('wave')
     for m in ('tuned','spheres'):
         for N,c in ((512,16),(512,24),(512,32),(1728,18),(1728,24)):
@@ -122,7 +130,7 @@ def balance():
         print(kd,'largest T %.5f, T > 1 at'%T.max(),(T>1).sum(),'wave numbers')
         for n,j in (('.92<ka<1.10',(k>.92)&(k<1.1)),('lambda>=7.3a',l>7.25),('lambda>=5.7a',l>5.65),('all',l>0)):print('   %-13s %8.1e %8.1e %8.1e'%(n,b[j].min(),b[j].max(),np.median(abs(b[j]))))
 def decay():
-    """Table S5: decay rate of the transmission of Fig. 4(d) with thickness (units of 1/a) and static law k^4 F/6 pi with F of the same positions: static solution for the random ones (9 cells per spacing), Eq. (5) with S_tau averaged over |Q| <= 2k for the stealthy ones (boxes/stau.py)"""
+    """Table S6: decay rate of the transmission of Fig. 4(d) with thickness (units of 1/a) and static law k^4 F/6 pi with F of the same positions: static solution for the random ones (9 cells per spacing), Eq. (5) with S_tau averaged over |Q| <= 2k for the stealthy ones (boxes/stau.py)"""
     from slabs_data import T4,k,near,share
     s={d['pattern']:d for d in rows('boxes/stau.jsonl')}['pat_ball_sh83_H800'];e=1+3*.2*11/(14-.2*11);F5=lambda k:(e-1)**4*np.interp(2*k,s['q'],s['weighted'])/3/e**2
     H=np.array([100.,200.,400.,800.]);print('ka     random: slabs, law      stealthy: slabs, law')
@@ -138,7 +146,7 @@ def slabs96():
         for m in ('spheres','uniform'):v=[q for q in R if q['ratio']==r and q['medium']==m];x=np.array(v[0]['k_over_KC']);y=np.mean([q['scattered'] for q in v],0);s[m]=np.array([y[(x>=a)&(x<=b)].mean() for a,b in I])
         print(f'{H:<9g} {t:<5g} {c:<5d} {r:<5g}',' '.join('%14.3g'%v for v in s['spheres']/s['uniform']))
 def errors():
-    """Table S6: shaped particles with random errors (the rows with displacements are not in the article); 1/l of identical spheres without errors divided by that of the shaped particles, k = 0.4 K, K = 3.312/a"""
+    """Table S7: shaped particles with random errors; 1/l of identical spheres without errors divided by that of the shaped particles, k = 0.4 K, K = 3.312/a"""
     W=collections.defaultdict(list);k=.4*3.312
     for l in open(DATA+'boxes/errors.txt'):
         m=re.match(r'draw \d v=(\S+) u=(\S+) r=(\d+): static',l);c=(int(m[3]),float(m[1]),float(m[2])) if m else c if not l.startswith('../') else None;m=re.match(r'\s+wave k/KW=0.4: 1/\(kl\) (\S+)',l)
@@ -151,6 +159,6 @@ def rods():
     a,b,c=cur('thin'),cur('thinc'),cur('thinrc');print('GHz    shaped  circular, same positions  circular, random (%d rods)'%c[1.][2])
     for k in sorted(a):
         if .95<k<1.65:print('%-5.1f %8.1e %15.1e %22.1e'%(a[k][1],a[k][0],b[k][0],c[k][0]))
-ALL=[static,cells,powers,decay,errors,law,statics2d,shapes,waves,slabs,balance,bloch,polarization,search,sharp,smooth,slabs96,rods]
+ALL=[heights,volumes,static,cells,powers,decay,errors,law,statics2d,shapes,waves,slabs,balance,bloch,polarization,search,sharp,smooth,slabs96,rods]
 for f in ALL:
     if len(sys.argv)<2 or f.__name__ in sys.argv[1:]:print('\n'+f.__name__+' - '+f.__doc__);f()

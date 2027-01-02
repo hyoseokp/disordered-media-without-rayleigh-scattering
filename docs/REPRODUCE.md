@@ -10,11 +10,12 @@ The commands of the first section are run from the root of the repository, all o
 | Fig. 2 | `python figures/fig2.py` | `data/boxes/exact.jsonl`, `data/boxes/stau.jsonl`, `data/spheres_sharp/fig2a.jsonl` |
 | Fig. 3 | `python figures/fig3.py` | none, it solves the two-dimensional problem itself (about a minute) |
 | Fig. 4 | `python figures/fig4.py` | `data/slabs/slabs_torchfdtd.jsonl`, `cut_*_H400.npz` |
-| Table S2, static coefficient | `python tables.py static` | `data/boxes/exact.jsonl`, `data/spheres_sharp/fig2a.jsonl` |
-| Table S3, static coefficient and grid | `python tables.py cells` | `data/boxes/exact.jsonl` |
-| Table S4, exponents of the waves | `python tables.py powers` | `data/boxes/exact.jsonl`, `exact_18_cells.jsonl` |
-| Table S5, decay of the transmission in the slabs | `python tables.py decay` | `data/slabs/slabs_torchfdtd.jsonl`, `data/boxes/stau.jsonl` |
-| Table S6, errors | `python tables.py errors` | `data/boxes/errors.txt` |
+| Table S2, equal and adjusted heights | `python tables.py heights` | `data/boxes/exact.jsonl` |
+| Table S3, static coefficient | `python tables.py static` | `data/boxes/exact.jsonl`, `data/spheres_sharp/fig2a.jsonl` |
+| Table S4, static coefficient and grid | `python tables.py cells` | `data/boxes/exact.jsonl` |
+| Table S5, exponents of the waves | `python tables.py powers` | `data/boxes/exact.jsonl`, `exact_18_cells.jsonl` |
+| Table S6, decay of the transmission in the slabs | `python tables.py decay` | `data/slabs/slabs_torchfdtd.jsonl`, `data/boxes/stau.jsonl` |
+| Table S7, errors | `python tables.py errors` | `data/boxes/errors.txt` |
 | volumes and axes of the shaped particles (text) | `python tables.py shapes` | `media/boxes/` |
 | test of Eq. (5) (text) | `python tables.py law` | `data/search/law.jsonl`, `data/spheres_sharp/F3_rule_start.json`, `fig2a.jsonl`, `data/boxes/stau.jsonl` |
 | static values of 500 rods (text) | `python tables.py statics2d` | `data/rods/static.jsonl` |
@@ -34,9 +35,9 @@ Not in the present version of the article (of the spheres with optimized positio
 | polarization | `python tables.py polarization` | `data/polarization/` |
 | slabs of 48 and 96 spacings | `python tables.py slabs96` | `data/slabs/slabs_96.jsonl` |
 
-The figures are written to `figures/`. The font is Times New Roman. Without it matplotlib takes another one and the figures look slightly different. Table S1 is a list of the patterns and has no script. For Table S6 the values of the identical spheres are written in the script: the wave solution at permittivity 4 and the static law at 12. `tables.py polarization` prints all grids and box sizes. The main result is that with 1000 spheres and a grid of 192.
+The figures are written to `figures/`. The font is Times New Roman. Without it matplotlib takes another one and the figures look slightly different. Table S1 is a list of the patterns and has no script. For Table S7 the values of the identical spheres are written in the script: the wave solution at permittivity 4 and the static law at 12. `tables.py polarization` prints all grids and box sizes. The main result is that with 1000 spheres and a grid of 192.
 
-The records are text files with one JSON object per line. The most important keys are `ratio` (permittivity of the particles), `F` (static scattering coefficient, 1/&#8467; = *k*&#8308;*F*/6&pi;), `eps` (effective permittivity), `k` (wave number in the medium), `inv_kl` (1/(*k*&#8467;)), `n` (grid points per edge), `res` (residual of the solver), and for slabs `T`, `R`, `fwd`, `bwd` (transmitted, reflected, and scattered power in front of and behind the slab, relative to the incident power). In `slabs_800.jsonl` and `slabs_torchfdtd.jsonl` `k` is given in units of `K2` = 2.3509/*a*, and `m` is the number of cells per spacing (9 in `slabs_800.jsonl` if not given). In `data/rods/multiple_scattering.jsonl` `T`, `R`, `loss`, `absorb` and `side` (share scattered to the side) hold three values for beams centered at `y0` = &minus;9, 0 and 9 *a*. `figures/rods.py` and `tables.py rods` use the mean. The runs in `time_domain.jsonl` have one beam at `y0` = 0 and no absorption, with `n` = 24, 36 and 48 cells per spacing. They have to be compared with the second of the three values (`tan` = 1e-4, no taper), not with the mean: `side` then agrees within 2% for `n` = 48. `data/boxes/stau.jsonl` holds *S*<sub>&tau;</sub> as the plain mean over the window (`S_tau`) and as the mean over |**Q**| &le; `q` with the weight 1/*Q* (`weighted`), which gives the static law of Table S5 with `q` = 2*k*. In `data/boxes/` the medium `equal_heights` has equal inner fields but no adjusted volume.
+The records are text files with one JSON object per line. The most important keys are `ratio` (permittivity of the particles), `F` (static scattering coefficient, 1/&#8467; = *k*&#8308;*F*/6&pi;), `eps` (effective permittivity), `k` (wave number in the medium), `inv_kl` (1/(*k*&#8467;)), `n` (grid points per edge), `res` (residual of the solver), and for slabs `T`, `R`, `fwd`, `bwd` (transmitted, reflected, and scattered power in front of and behind the slab, relative to the incident power). In `slabs_800.jsonl` and `slabs_torchfdtd.jsonl` `k` is given in units of `K2` = 2.3509/*a*, and `m` is the number of cells per spacing (9 in `slabs_800.jsonl` if not given). In `data/rods/multiple_scattering.jsonl` `T`, `R`, `loss`, `absorb` and `side` (share scattered to the side) hold three values for beams centered at `y0` = &minus;9, 0 and 9 *a*. `figures/rods.py` and `tables.py rods` use the mean. The runs in `time_domain.jsonl` have one beam at `y0` = 0 and no absorption, with `n` = 24, 36 and 48 cells per spacing. They have to be compared with the second of the three values (`tan` = 1e-4, no taper), not with the mean: `side` then agrees within 2% for `n` = 48. `data/boxes/stau.jsonl` holds *S*<sub>&tau;</sub> as the plain mean over the window (`S_tau`) and as the mean over |**Q**| &le; `q` with the weight 1/*Q* (`weighted`), which gives the static law of Table S6 with `q` = 2*k*. In `data/boxes/` the medium `equal_heights` has equal inner fields but no adjusted volume.
 
 ## Requirements of the programs
 
@@ -59,12 +60,14 @@ python exact.py out/exact_18_cells.jsonl $B/1728_rsa_0.npy 216 35 .2 4,12 12 .2,
 python exact.py out/exact.jsonl $B/1728_sh83_0.npy 288 35 .2 .0833333,1.5,4,12,50 4 .2,.3,.4 2
 python exact.py out/exact.jsonl $B/1728_sh83_0.npy 288 35 .2 - 12 .2 2; ONLY=spheres python exact.py out/exact.jsonl $B/1728_sh83_0.npy 288 35 .2 - 12 .3 2
 for p in 512_sh83_0 512_sh83_1 1728_sh83_0; do python stau.py $B/$p.npy 3.1415 out/stau.jsonl; done     # CPU, seconds: S_tau of Eq. (5)
-python stau.py ../media/slabs/pat_ball_sh83_H800.npz 2.25 out/stau.jsonl                              # CPU, 1 min: the same for the slab of Fig. 4, Table S5
+python stau.py ../media/slabs/pat_ball_sh83_H800.npz 2.25 out/stau.jsonl                              # CPU, 1 min: the same for the slab of Fig. 4, Table S6
 ```
 
 `exact.py` adjusts the heights, stores the medium in `out/` and appends the results to the first argument. The stealthy positions were made with `python stealthy.py box 8 60 0` in `slabs/` (CPU, seconds; seed 1 for the second box, edge 12 for 1728 particles).
 
-Errors of size and position (Table S6): `python errors.py $B/216_0.35_0.83_0_n96_M9.npz .003/0,.01/0,0/.01,.01/.01 4,12 .2,.4 3`.
+Spheres whose volumes alone are adjusted: `python volsph.py rsa_0 24 12` (4 min on a CPU, `python tables.py volumes`). Largest window without a smallest distance: `python window.py free 5`.
+
+Errors of size and position (Table S7): `python errors.py $B/216_0.35_0.83_0_n96_M9.npz .003/0,.01/0,0/.01,.01/.01 4,12 .2,.4 3`.
 
 Picture of Fig. 1(b), on the CPU with about 15 GB of memory: `python fields.py build 192`, `python fields.py field 192 spheres 2`, then `python render_box.py spheres box_sh83.png 2000`. Fig. 1(a, c): the same with `MEDIUM=rsa_0` in the environment for `fields.py`, kinds `spheres` and `tuned`, pictures `box_random.png` and `box_shaped_random.png`. The maps and fields of the two media have the same file names.
 
